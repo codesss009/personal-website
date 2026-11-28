@@ -398,6 +398,7 @@ def build_reads(out_dir: Path, md: markdown.Markdown, strict: bool) -> int:
         dt = parse_date(fm.get("date"), md_file, strict=strict)
         date_str = format_date(dt)
         author = str(fm.get("author") or "").strip()
+        source = str(fm.get("source") or "").strip()
         read_type = str(fm.get("type") or "Article").strip()
         url = str(fm.get("url") or "").strip()
         takeaway = str(fm.get("takeaway") or fm.get("description") or infer_description(body)).strip()
@@ -412,7 +413,7 @@ def build_reads(out_dir: Path, md: markdown.Markdown, strict: bool) -> int:
                 if url
                 else ""
             )
-            meta_parts = [p for p in (read_type, author, date_str) if p]
+            meta_parts = [p for p in (read_type, author, source, date_str) if p]
             note_html = f"""        <article class="post-content">
             <div class="back-link">
                 <a href="index.html">&larr; Back to Must Reads</a>
@@ -453,6 +454,7 @@ def build_reads(out_dir: Path, md: markdown.Markdown, strict: bool) -> int:
                 "slug": slug,
                 "title": title,
                 "author": author,
+                "source": source,
                 "type": read_type,
                 "url": url,
                 "date": dt,
@@ -468,7 +470,7 @@ def build_reads(out_dir: Path, md: markdown.Markdown, strict: bool) -> int:
     if reads:
         items_html = []
         for r in reads:
-            meta_pieces = [p for p in (r["type"], r["author"], r["date_str"]) if p]
+            meta_pieces = [p for p in (r["type"], r["author"], r["source"], r["date_str"]) if p]
             primary_href = (
                 f"{r['slug']}.html"
                 if r["has_notes"]
@@ -515,8 +517,8 @@ def build_reads(out_dir: Path, md: markdown.Markdown, strict: bool) -> int:
                 <span class="section-title">Must Reads</span>
                 <h1>Curated Reading</h1>
                 <p class="page-lead">
-                    Books, papers, and essays on distributed systems, cloud security, AI infrastructure,
-                    and engineering craft that shaped how I build.
+                    A personal reference shelf of books, papers, and essays by other engineers and
+                    authors—credited and linked directly to their original sources.
                 </p>
             </header>
 

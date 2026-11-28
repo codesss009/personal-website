@@ -34,6 +34,7 @@ def main() -> None:
     read_p = subparsers.add_parser("read", help="Create a new Must Read entry")
     read_p.add_argument("title", help="Book, paper, or article title")
     read_p.add_argument("--author", default="Author Name", help="Author name")
+    read_p.add_argument("--source", default="", help="Publication or publisher (optional)")
     read_p.add_argument("--type", dest="read_type", default="Article", help="Book | Paper | Essay | Article | Talk")
     read_p.add_argument("--url", default="https://example.com", help="External link to the source")
     read_p.add_argument("--tags", default="Systems, Architecture", help="Comma-separated tags")
@@ -47,10 +48,10 @@ def main() -> None:
         target = Path("content/blogs") / f"{slug}.md"
         tags = ", ".join(t.strip() for t in args.tags.split(",") if t.strip())
         content = f"""---
-title: {args.title}
+title: "{args.title}"
 date: {today}
 tags: [{tags}]
-description: {args.description}
+description: "{args.description}"
 ---
 
 ## Introduction
@@ -60,14 +61,15 @@ Write your post here.
     else:
         target = Path("content/reads") / f"{slug}.md"
         tags = ", ".join(t.strip() for t in args.tags.split(",") if t.strip())
+        source_line = f'source: "{args.source}"\n' if args.source else ""
         content = f"""---
-title: {args.title}
-author: {args.author}
-type: {args.read_type}
+title: "{args.title}"
+author: "{args.author}"
+{source_line}type: {args.read_type}
 url: {args.url}
 date: {today}
 tags: [{tags}]
-takeaway: {args.takeaway}
+takeaway: "{args.takeaway}"
 ---
 
 """
