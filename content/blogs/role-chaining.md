@@ -1,4 +1,9 @@
-# Role Chaining
+---
+title: Role Chaining in AWS IAM
+date: 2026-05-08
+tags: [AWS, IAM, Security, Least Privilege]
+description: Letting a minimal service role assume a time-boxed target role via sts:AssumeRole to preserve least privilege and simplify auditing.
+---
 
 ## Introduction
 
@@ -91,34 +96,34 @@ Update the permission policy of the **service role** (initial role) to allow it 
 
 ### Step 3 — Assume the Target Role with the Boto3 SDK
 
-Use the boto3 SDK in Python to assume the target role wherever elevated access is required:
+Use the Boto3 SDK in Python to assume the target role wherever elevated access is required:
 
 ```python
 import boto3
 
 # Step 1: Assume DeveloperRole
-sts = boto3.client('sts')
+sts = boto3.client("sts")
 response = sts.assume_role(
-    RoleArn='arn:aws:iam::<ACCOUNT_ID>:role/DeveloperRole',
-    RoleSessionName='DevRoleSession'
+    RoleArn="arn:aws:iam::<ACCOUNT_ID>:role/DeveloperRole",
+    RoleSessionName="DevRoleSession",
 )
 
 # Step 2: Use the credentials to access S3
-creds = response['Credentials']
+creds = response["Credentials"]
 s3 = boto3.client(
-    's3',
-    aws_access_key_id=creds['AccessKeyId'],
-    aws_secret_access_key=creds['SecretAccessKey'],
-    aws_session_token=creds['SessionToken']
+    "s3",
+    aws_access_key_id=creds["AccessKeyId"],
+    aws_secret_access_key=creds["SecretAccessKey"],
+    aws_session_token=creds["SessionToken"],
 )
 
 # Step 3: Validate the role that is being assumed
 assumed = boto3.Session(
-    aws_access_key_id=creds['AccessKeyId'],
-    aws_secret_access_key=creds['SecretAccessKey'],
-    aws_session_token=creds['SessionToken']
+    aws_access_key_id=creds["AccessKeyId"],
+    aws_secret_access_key=creds["SecretAccessKey"],
+    aws_session_token=creds["SessionToken"],
 )
-print(assumed.client('sts').get_caller_identity())
+print(assumed.client("sts").get_caller_identity())
 
 # Step 4: Validate access to services and resources via Role Chaining
 print(s3.list_buckets())
@@ -131,7 +136,3 @@ print(s3.list_buckets())
 - [AWS STS AssumeRole Documentation](https://docs.aws.amazon.com/STS/latest/APIReference/API_AssumeRole.html)
 - [IAM Roles Best Practices — AWS Whitepaper](https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html)
 - [Delegating Access Across AWS Accounts](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_common-scenarios_aws-accounts.html)
-
----
-
-*Tags: AWS, IAM Roles, Role Chaining, Security, Least Privilege*

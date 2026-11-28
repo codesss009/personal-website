@@ -3,67 +3,129 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Sarath Chennu| AI Platform Engineer</title>
-    <meta name="description" content="Sarath Chennu- AI Platform Engineer focusing on MLOps and GPU scheduling. PhD applicant at UNC Charlotte.">
+    <title>Sarath Chennu — AI Platform &amp; DevOps Engineer</title>
+    <meta name="description" content="Sarath Chennu — DevOps & Platform Engineer specializing in multi-tenant AWS infrastructure, HIPAA-compliant AI platforms, AWS Bedrock, and Kubernetes.">
     <link rel="stylesheet" href="assets/css/style.css">
 </head>
 <body>
 
-    <div class="status-bar">
-        <span class="status-dot"></span>
-        <span class="status-text">Status: Preparing for PhD Applications // Researching GPU Scheduling @ UNCC</span>
-    </div>
-
-    <nav class="pill-nav">
+    <nav class="pill-nav" aria-label="Primary">
         <ul>
-            <li><a href="#home">Home</a></li>
-            <li><a href="blog/index.html">Blog</a></li>
-            <li><a href="research/publications.html">Research</a></li>
-            <li><a href="work/experience.html">Experience</a></li>
+            <li><a href="index.html" class="active">Home</a></li>
+            <li><a href="blog/index.html">Engineering Blogs</a></li>
+            <li><a href="must-reads/index.html">Must Reads</a></li>
+            <li><a href="work/index.html">Work</a></li>
         </ul>
     </nav>
 
-    <main class="container">
+    <main class="container page-main">
 
         <section id="home" class="hero fade-in">
             <div class="hero-layout">
                 <div class="profile-container">
                     <div class="profile-frame">
-                        <img src="assets/img/profile.jpg" alt="Sarath" class="profile-img">
+                        <img src="assets/img/profile.jpg" alt="Sarath Chennu" class="profile-img">
                     </div>
                 </div>
                 <div class="hero-content">
                     <h1>Sarath Chennu</h1>
-                    <p class="mono-tag">AI Platform Engineer | Distributed AI Systems Researcher</p>
-                    <p class="bio">
-                        Master's student at UNC Charlotte exploring ML systems research.
-                        Building scalable MLOps infrastructure and researching distributed
-                        systems for AI workloads. Previously at Boston Scientific working with
-                        Kubernetes, MLflow, and ArgoCD.
+                    <span class="mono-tag">AI Platform &amp; DevOps Engineer // AWS · Kubernetes · GenAI</span>
+                    <p class="bio justified-copy">
+                        DevOps and Platform Engineer with three years of experience designing,
+                        automating, and securing multi-tenant AWS infrastructure for HIPAA-compliant
+                        AI workloads. At Boston Scientific, led the ClaudeCode rollout on AWS Bedrock
+                        with IAM-based tenant isolation and GenAI observability across 150+ teams.
+                        M.S. in Computer Science from UNC Charlotte.
                     </p>
                     <div class="hero-actions">
-                        <a href="https://github.com/codesss009" target="_blank" class="link-btn">GitHub</a>
-                        <a href="https://linkedin.com/in/yourprofile" target="_blank" class="link-btn">LinkedIn</a>
-                        <a href="mailto:your@email.com" class="link-btn">Email</a>
+                        <a href="work/index.html" class="link-btn link-btn-primary">Work &amp; Experience &rarr;</a>
+                        <a href="https://github.com/codesss009" target="_blank" rel="noopener noreferrer" class="link-btn">GitHub &#8599;</a>
                     </div>
                 </div>
             </div>
         </section>
 
-        <section class="current-focus fade-in">
-            <h3 class="section-title">CURRENTLY</h3>
-            <p class="focus-text">
-                Investigating GPU scheduling strategies for multi-tenant ML workloads at UNC Charlotte.
-                Interested in the systems challenges at the intersection of HPC and machine learning—particularly
-                resource management, workload characterization, and building efficient platforms for AI.
-            </p>
+        <section class="editorial-section fade-in">
+            <div class="split-grid">
+                <div class="split-rail">
+                    <span class="section-title">Currently</span>
+                </div>
+                <div>
+                    <p class="focus-text justified-copy">
+                        Building resilient, cost-efficient cloud and GenAI infrastructure—spanning AWS Bedrock
+                        governance, least-privilege IAM and DevSecOps boundaries, serverless and containerized
+                        architectures (ECS/EKS), and FinOps automation at scale.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <section class="editorial-section fade-in">
+            <div class="split-grid">
+                <div class="split-rail">
+                    <span class="section-title">Writing</span>
+                </div>
+                <div>
+                    <!-- RECENT_WRITING_START -->
+                    <ul class="writing-list">
+                        <li class="writing-row">
+                            <a href="blog/posts/inference-profiles.html">
+                                <span class="writing-title">Amazon Bedrock Inference Profiles</span>
+                                <span class="writing-date">May 8, 2026</span>
+                            </a>
+                        </li>
+                        <li class="writing-row">
+                            <a href="blog/posts/macie-reports.html">
+                                <span class="writing-title">Delivering AWS Macie Findings — A Secure and Scalable Way</span>
+                                <span class="writing-date">May 8, 2026</span>
+                            </a>
+                        </li>
+                        <li class="writing-row">
+                            <a href="blog/posts/role-chaining.html">
+                                <span class="writing-title">Role Chaining in AWS IAM</span>
+                                <span class="writing-date">May 8, 2026</span>
+                            </a>
+                        </li>
+                    </ul>
+                    <!-- RECENT_WRITING_END -->
+                    <a href="blog/index.html" class="text-link writing-more">All Engineering Blogs &rarr;</a>
+                </div>
+            </div>
         </section>
 
     </main>
 
-    <footer class="footer fade-in">
+    <footer class="footer">
         <div class="container">
-            <p>Built with JetBrains Mono // © 2026 Sarath</p>
+            <div class="footer-grid">
+                <div>
+                    <div class="footer-brand">Sarath Chennu</div>
+                    <p class="footer-tagline">
+                        AI Platform &amp; DevOps Engineer building multi-tenant AWS, Bedrock, and Kubernetes infrastructure for regulated AI workloads.
+                    </p>
+                </div>
+                <div>
+                    <span class="footer-heading">Navigate</span>
+                    <ul class="footer-links">
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="blog/index.html">Engineering Blogs</a></li>
+                        <li><a href="must-reads/index.html">Must Reads</a></li>
+                        <li><a href="work/index.html">Work</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <span class="footer-heading">Elsewhere</span>
+                    <ul class="footer-links">
+                        <li><a href="https://github.com/codesss009" target="_blank" rel="noopener noreferrer">GitHub &#8599;</a></li>
+                        <li>AWS Certified · SAA &amp; Data Engineering</li>
+                        <li>M.S. CS · UNC Charlotte</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 Sarath Chennu</p>
+                <p>sar.ath // Boston, MA</p>
+            </div>
         </div>
     </footer>
 

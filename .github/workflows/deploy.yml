@@ -1,0 +1,76 @@
+name: Build and Deploy sar.ath
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      ref:
+        description: "Git ref (branch, tag like v1.0-pre-redesign, or commit SHA) to build and deploy"
+        required: false
+        default: "main"
+        type: string
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout target ref
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event_name == 'workflow_dispatch' && inputs.ref || github.ref }}
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: |
+          if [ -f requirements.txt ]; then
+            pip install -r requirements.txt
+          else
+            pip install markdown pyyaml
+          fi
+
+      - name: Build and verify site
+        run: |
+          if [ -f scripts/build_site.py ]; then
+            python scripts/build_site.py --out _site --strict --check
+          else
+            # Compatibility fallback when rolling back to pre-redesign tags (e.g. v1.0-pre-redesign)
+            python scripts/build_blog.py
+            python -c "import shutil; shutil.copytree('.', '_site', ignore=shutil.ignore_patterns('_site', '.git', '.github', '.venv'))"
+          fi
+
+      - name: Setup Pages
+        if: github.event_name != 'pull_request'
+        uses: actions/configure-pages@v5
+
+      - name: Upload site artifact
+        if: github.event_name != 'pull_request'
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: "_site"
+
+  deploy:
+    needs: build
+    if: github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

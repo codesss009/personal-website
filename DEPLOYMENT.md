@@ -1,160 +1,79 @@
-# Deployment Guide: Getting Your Site Live
+# Deployment & Rollback Runbook (`sar.ath`)
 
-## Step 1: Push to GitHub
+## Architecture Overview
 
-```bash
-cd personal-website
-git init
-git add .
-git commit -m "Initial commit: personal academic website"
+`main` is **source-only** (`index.html`, `work/`, `assets/`, `content/blogs/*.md`, `content/reads/*.md`, `scripts/`).
+GitHub Actions builds the full static site into `_site/` using `scripts/build_site.py` and deploys that artifact directly to GitHub Pages via `actions/deploy-pages@v4`—with **no bot commits pushed back to `main`**.
 
-# Create a new repo on GitHub (don't initialize with README)
-# Then run:
-git remote add origin https://github.com/YOUR-USERNAME/personal-website.git
-git branch -M main
-git push -u origin main
-```
+---
 
-## Step 2: Enable GitHub Pages
-
-1. Go to your repo on GitHub
-2. Click **Settings** → **Pages** (in left sidebar)
-3. Under "Source":
-   - Branch: `main`
-   - Folder: `/ (root)`
-4. Click **Save**
-5. Wait 2-3 minutes, your site will be live at `https://YOUR-USERNAME.github.io/personal-website/`
-
-## Step 3: Configure Your Namecheap Domain
-
-### In Namecheap Dashboard:
-
-1. Go to **Domain List** → Click **Manage** on `sar.ath`
-2. Click **Advanced DNS** tab
-3. **Delete** any existing A Records or CNAME Records for `@` and `www`
-4. **Add these records:**
-
-```
-Type: A Record
-Host: @
-Value: 185.199.108.153
-TTL: Automatic
-
-Type: A Record
-Host: @
-Value: 185.199.109.153
-TTL: Automatic
-
-Type: A Record
-Host: @
-Value: 185.199.110.153
-TTL: Automatic
-
-Type: A Record
-Host: @
-Value: 185.199.111.153
-TTL: Automatic
-
-Type: CNAME Record
-Host: www
-Value: YOUR-USERNAME.github.io.
-TTL: Automatic
-```
-
-**IMPORTANT:** Replace `YOUR-USERNAME` with your actual GitHub username in the CNAME record.
-
-5. Click **Save All Changes**
-
-## Step 4: Configure Custom Domain in GitHub
-
-1. Back in your repo on GitHub
-2. Go to **Settings** → **Pages**
-3. Under "Custom domain", enter: `sar.ath`
-4. Click **Save**
-5. Wait a few minutes for DNS check
-6. Check **Enforce HTTPS** (will appear after DNS propagates)
-
-## Step 5: Verify It Works
-
-DNS propagation takes 10-60 minutes. Check status:
+## Local Preview & Verification
 
 ```bash
-# Check if DNS is propagating
-dig sar.ath
+# One-time setup
+python3 -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
 
-# You should see the GitHub Pages IP addresses
+# Build + check for broken links + start local server at http://127.0.0.1:8000
+python3 scripts/build_site.py --serve
 ```
 
-Visit your site:
-- `http://sar.ath` (will redirect to https after HTTPS is enforced)
-- `https://www.sar.ath`
-
-## Troubleshooting
-
-### "Domain not yet configured" error
-- Wait 15-30 minutes for DNS propagation
-- Clear browser cache
-- Try incognito/private mode
-
-### HTTPS not working
-- Takes up to 24 hours for GitHub to provision SSL certificate
-- Make sure DNS has fully propagated first
-
-### 404 error
-- Check that `index.html` is in the root directory of your repo
-- Verify GitHub Pages is enabled and pointing to `main` branch
-
-## Updating Your Site
-
-Just push changes:
+Strict CI validation check (validates frontmatter + all local links):
 
 ```bash
-# Make changes to your files
-git add .
-git commit -m "Updated blog post"
-git push
-
-# Changes appear on sar.ath in 1-2 minutes
+python3 scripts/build_site.py --out _site --strict --check
 ```
 
-## Adding New Blog Posts
+---
 
-1. Create new HTML file: `blog/posts/your-new-post.html`
-2. Copy the template from `blog/posts/ml-platform-adrs.html`
-3. Edit content
-4. Update `blog/index.html` to add the post to the list
-5. Commit and push
+## Standard Release Workflow
+
+1. Create a branch for changes (new blog post, must-read, or styling update):
+   ```bash
+   git checkout -b feat/my-update
+   ```
+2. Preview locally with `python3 scripts/build_site.py --serve`.
+3. Push the branch and open a Pull Request to `main`.
+   - The `build` job in `.github/workflows/deploy.yml` runs automatically on PRs to catch missing frontmatter or broken links before merge.
+4. Merge to `main` → GitHub Actions builds `_site/` and deploys to `sar.ath` in ~45 seconds.
+5. (Recommended) Tag notable releases so you have named rollback checkpoints:
+   ```bash
+   git tag v1.1-a24-redesign
+   git push origin v1.1-a24-redesign
+   ```
+
+---
+
+## Rollback Strategy (3 Tiers)
+
+### Tier 1 — Instant Tag/Commit Rollback via `workflow_dispatch` (~45s, zero git changes)
+Use this when you want `sar.ath` immediately restored to a previous tag or commit (including the pre-redesign baseline `v1.0-pre-redesign`) without altering `main`:
 
 ```bash
-git add blog/
-git commit -m "New post: Your Post Title"
-git push
+# Via GitHub CLI
+gh workflow run deploy.yml -f ref=v1.0-pre-redesign
 ```
+Or in GitHub UI: **Actions → Build and Deploy sar.ath → Run workflow → enter tag/SHA in `ref`**.
 
-## File Structure Quick Reference
+### Tier 2 — GitHub Actions Re-run (~30s)
+In GitHub UI under **Actions → Build and Deploy sar.ath**, open the previous green deployment run and click **Re-run all jobs**.
 
+### Tier 3 — Permanent Git Revert on `main` (~1–2 min)
+Once verified, revert the offending commit cleanly on `main`:
+
+```bash
+git checkout main
+git pull origin main
+git revert <bad-commit-sha>
+git push origin main
 ```
-personal-website/
-├── index.html              # Homepage - edit intro, links, recent work
-├── blog/
-│   ├── index.html         # Blog listing - add new posts here
-│   └── posts/
-│       └── *.html         # Individual blog posts
-├── research/
-│   └── publications.html  # Add publications, projects, talks
-├── work/
-│   └── experience.html    # Update work experience, skills
-└── assets/
-    ├── css/style.css      # Styling (change colors, fonts, etc.)
-    └── cv.pdf            # Upload your PDF resume here
-```
+GitHub Actions automatically rebuilds `_site/` from the reverted commit and redeploys.
 
-## Next Steps
+---
 
-1. Replace placeholder content with your actual info
-2. Update GitHub/LinkedIn URLs in `index.html`
-3. Add your real CV as `assets/cv.pdf`
-4. Write your first real blog post
-5. Add your actual publications and projects
+## DNS & Custom Domain (`sar.ath` on Namecheap)
 
-Your site is now live at **sar.ath** 🎉
+- **A Records (`@`)**: `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153`
+- **CNAME (`www`)**: `codesss009.github.io.`
+- **GitHub Settings → Pages**: Source set to **GitHub Actions**, Custom domain `sar.ath`, **Enforce HTTPS** enabled.

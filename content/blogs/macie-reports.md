@@ -1,4 +1,9 @@
-# Delivering AWS Macie Findings — Secure and Scalable Way
+---
+title: Delivering AWS Macie Findings — A Secure and Scalable Way
+date: 2026-05-08
+tags: [AWS, Macie, S3, Security, IAM]
+description: Granting team-specific read-only access to Amazon Macie findings by routing per-team discovery job exports directly to dedicated S3 buckets.
+---
 
 ## Introduction
 
@@ -39,7 +44,7 @@ Admin Account (Macie Enabled)
         │
         ├── team-dev-macie-scan  ──▶  s3://team-dev-macie-reports
         ├── team-qa-macie-scan   ──▶  s3://team-qa-macie-reports
-        └── team-x-macie-scan   ──▶  s3://team-x-macie-reports
+        └── team-x-macie-scan    ──▶  s3://team-x-macie-reports
 ```
 
 ---
@@ -142,7 +147,3 @@ Macie will now automatically export classification findings into that bucket.
 | **Secure** | Follows Least Privilege; bucket-level access control enforced |
 | **Admin Control** | Centralized job management, cost visibility, and compliance |
 | **Scalable** | New team? Create another job and map to their S3 bucket — no refactoring needed |
-
----
-
-*Tags: AWS, Amazon Macie, S3, Security, IAM, Data Classification, Least Privilege*

@@ -1,0 +1,87 @@
+# AGENTS.md — Context & Design Guide for `sar.ath`
+
+Read this file before modifying anything in this repository. It captures the site's real identity, user-validated aesthetic rules, architecture, and build/deploy conventions so you do not need to scan the whole repo blindly.
+
+---
+
+## 1. Site Identity & Ground Truth
+
+- **Domain / Owner**: `sar.ath` — personal website and engineering notebook of **Sarath Chennu**.
+- **Role**: AI Platform & DevOps Engineer (3 years U.S. experience).
+- **Experience**: **A.I Platform Engineer, Boston Scientific** (May 2023 – Aug 2026, Boston, MA) — multi-tenant AWS infrastructure for HIPAA-compliant AI workloads, led ClaudeCode rollout on AWS Bedrock with IAM tenant isolation and GenAI observability (CloudWatch LogGroups + Prometheus) across 150+ teams, CloudFormation/Terraform IaC, GitLab CI/CD, Docker/ECS/EKS + Helm + OIDC/IRSA, FinOps ($200k Valohai-to-AWS migration, 80% SageMaker orphan-tag reduction, 25% SageMaker & S3 savings, 10% CloudFront savings), Linux OOM diagnostics & CVE patching.
+- **Education**: Master of Science, Computer Science — University of North Carolina at Charlotte.
+- **Certifications**: AWS Certified — Solutions Architect (Associate) & Data Engineering; GCP Compute Labs; LinkedIn — GenAI Certified.
+- **Real Links**: GitHub (`https://github.com/codesss009`).
+
+> **CRITICAL — Do NOT Fabricate Content**
+> Earlier versions of this repo had placeholder PhD / UNC Charlotte GPU-scheduling / Graduate Research Assistant / fake company entries and placeholder `yourprofile` / `your@email.com` / missing `cv.pdf` links. Never re-introduce PhD claims, fake roles, or dead placeholder links.
+
+---
+
+## 2. Design Philosophy & Hard Preferences
+
+The site blends **A24 editorial monograph restraint**, **Anthropic warmth & grid clarity**, and **Google glassmorphic tactile polish**.
+
+### Typography & Measure
+- **Display & Prose**: `Instrument Sans` (`400`, `500`, `600`, `700`). Headings use `text-wrap: balance`. Body paragraphs (`.justified-copy`, `.prose p`, `.exp-highlights li`) use `max-width: 62ch` and desktop `text-align: justify; hyphens: auto;` (reverting to `text-align: left` at `<= 820px`).
+- **Mono Metadata & Navigation**: `IBM Plex Mono` (`400`, `500`, `600`) at `12px`, `text-transform: uppercase`, `letter-spacing: 0.08em` for nav links, dates, tags, page-header kickers, and footer labels.
+- **Left-Rail Section Headings** (`.split-rail .section-title` — `Currently`, `Writing`, `Work`, `Experience`, `Skills`, `Credentials`): Pure uppercase tracked `IBM Plex Mono` (`14px`, `letter-spacing: 0.1em`, `color: var(--text)`). Do **not** add decorative colored bars, dots, or `01 /` numbers.
+
+### Palette & Surfaces
+- **Light Mode (Warm Paper)**: `--bg: #FAF9F5`, `--surface: #F3F1EA`, `--text: #181817`, `--text-muted: #66635C`, `--accent: #B8502B` (terracotta).
+- **Dark Mode (`prefers-color-scheme: dark`)**: `--bg: #161615`, `--surface: #201F1D`, `--text: #F7F6F2`, `--text-muted: #9E9B92`, `--accent: #DF7B57`.
+- **Footer**: Full-bleed matte obsidian cinema black (`#121211` light / `#0D0D0C` dark, `#F7F6F2` ink, `#DF7B57` hover) anchored flush to the viewport bottom via flex-column `body`.
+
+### Component & Anti-Slop Rules
+- **Glassmorphic Pill Nav** (`.pill-nav`): Frosted glass (`backdrop-filter: blur(20px) saturate(180%)`), specular border + ambient shadow (`--shadow-pill`), capsule hover fill, solid contrasting active pill (`Home`, `Engineering Blogs`, `Must Reads`, `Work`). Keep the top status bar removed.
+- **No Generic Bento / Card Slop**: Do not wrap blog list items, writing links, skills, or credentials in rounded drop-shadow cards. Use whitespace and subtle `1px` hairline borders (`--border`).
+- **No Redundant Borders**: Keep `.writing-row` bottom-bordered only (section already provides the top border).
+- **Balanced Proportions**:
+  - Hero portrait `.profile-frame` is `156px × 192px` (`136px × 168px` mobile), aligned with the `168px` left rail of `.hero-layout` and `.split-grid`.
+  - Keep the 3 skill columns in `work/index.html` balanced in pill count (`~10–11` pills each).
+  - Keep AWS certifications grouped cleanly without repeating `AWS Certified`.
+- **Shared Chrome**: Navigation and the 3-column obsidian footer live in three places—keep them synchronized when changing site-wide links:
+  1. `index.html` (depth 0)
+  2. `work/index.html` (depth 1)
+  3. `render_page()` in `scripts/build_site.py` (depths 1 & 2)
+
+---
+
+## 3. Repository Map
+
+```text
+index.html                      # Home (Hero, Currently, auto-synced Writing list)
+work/index.html                 # Canonical Work & Resume page
+work/experience.html            # Meta-refresh redirect to work/index.html
+assets/css/style.css            # Complete design system (light, dark, obsidian footer)
+assets/img/profile.jpg          # Portrait photo
+content/blogs/*.md              # Engineering Blogs Markdown sources (_template.md ignored)
+content/reads/*.md              # Must Reads Markdown sources (_template.md ignored)
+scripts/build_site.py           # Declarative static builder -> _site/ + link checker + dev server
+scripts/new_entry.py            # CLI scaffolder for new blog/must-read Markdown files
+.github/workflows/deploy.yml    # PR check + GitHub Pages deploy + ref rollback workflow
+DEPLOYMENT.md                   # Release & 3-tier rollback runbook
+```
+
+Note: `main` is **source-only** (`_site/` and `.venv/` are gitignored). Do not commit generated HTML into `blog/` or `_site/`—GitHub Actions builds `_site/` and deploys via `actions/deploy-pages@v4`.
+
+---
+
+## 4. Common Commands
+
+```bash
+# Activate local venv (already configured with markdown + pyyaml)
+source .venv/bin/activate
+
+# Build into _site/ with strict frontmatter & broken-link checks
+python3 scripts/build_site.py --out _site --strict --check
+
+# Build and preview locally at http://127.0.0.1:8000
+python3 scripts/build_site.py --serve
+
+# Scaffold a new blog post or must-read
+python3 scripts/new_entry.py blog "Post Title"
+python3 scripts/new_entry.py read "Title" --author "Author" --type Book --url "https://..."
+```
+
+Always run `python3 scripts/build_site.py --out _site --strict --check` before committing any edit.

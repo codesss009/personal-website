@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Work — Sarath Chennu</title>
+    <meta name="description" content="Work experience, AWS & DevOps skills, certifications, and education of Sarath Chennu.">
+    <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+
+    <nav class="pill-nav" aria-label="Primary">
+        <ul>
+            <li><a href="../index.html">Home</a></li>
+            <li><a href="../blog/index.html">Engineering Blogs</a></li>
+            <li><a href="../must-reads/index.html">Must Reads</a></li>
+            <li><a href="index.html" class="active">Work</a></li>
+        </ul>
+    </nav>
+
+    <main class="container page-main fade-in">
+
+        <header class="work-header split-grid">
+            <div class="split-rail">
+                <span class="section-title">Work</span>
+            </div>
+            <div>
+                <h1 style="font-size: clamp(2.1rem, 4vw, 2.85rem); font-weight: 600; letter-spacing: -0.03em; line-height: 1.08; margin-bottom: 1rem;">Platform Engineering</h1>
+                <p class="page-lead justified-copy">
+                    DevOps &amp; Platform Engineer with 3 years of experience in the U.S. designing,
+                    troubleshooting, and automating multi-tenant AWS infrastructure for HIPAA-compliant
+                    AI workloads—spanning serverless and containerized architectures, CI/CD, IaC,
+                    DevSecOps, and FinOps.
+                </p>
+            </div>
+        </header>
+
+        <section class="work-block split-grid">
+            <div class="split-rail">
+                <span class="section-title">Experience</span>
+                <span class="rail-sub">May 2023 – Aug 2026<br>Boston, MA</span>
+            </div>
+
+            <div>
+                <h2 class="exp-title">A.I Platform Engineer — Boston Scientific</h2>
+                <p class="exp-company">Multi-tenant AWS AI/ML &amp; GenAI Platform · 150+ Engineering &amp; ML Teams</p>
+
+                <div class="exp-group">
+                    <h3>GenAI Platform &amp; AWS Bedrock</h3>
+                    <ul class="exp-highlights">
+                        <li>Architected the ClaudeCode rollout via AWS Bedrock, designing scalable tenant-level isolation for IAM-based authentication alongside LLM performance monitoring and GenAI observability using CloudWatch LogGroups and Prometheus.</li>
+                        <li>Supported developers integrating AWS services (RDS, Bedrock, Vector DB, EC2) via the Boto3 SDK while resolving cross-account/platform access issues within SLA.</li>
+                        <li>Implemented 10+ cloud architectures supporting 150+ AI/ML teams and documented platform best practices.</li>
+                    </ul>
+                </div>
+
+                <div class="exp-group">
+                    <h3>Infrastructure-as-Code, CI/CD &amp; Containers</h3>
+                    <ul class="exp-highlights">
+                        <li>Built, maintained, and troubleshot GitLab CI/CD pipelines for CloudFormation IaC, automating template validation and staged deployments across dev, test, and prod environments.</li>
+                        <li>Developed CloudFormation IaC to automate AWS provisioning across EC2, Auto Scaling Group fleets, and RDS—reducing tenant onboarding and resource setup time by 50%.</li>
+                        <li>Containerized applications with Docker and deployed on ECS/EKS using reusable Helm charts, configuring OIDC/IRSA for credential-less access from Kubernetes pods.</li>
+                        <li>Implemented event-driven architectures using API Gateway, AWS Lambda, and SQS to decouple tenant applications.</li>
+                    </ul>
+                </div>
+
+                <div class="exp-group">
+                    <h3>DevSecOps, IAM &amp; Networking</h3>
+                    <ul class="exp-highlights">
+                        <li>Secured the 150+ multi-tenant AI platform with RBAC and ABAC least-privilege principles using scoped IAM roles, policies, and permission boundaries, backed by KMS and Secrets Manager for data and API key encryption.</li>
+                        <li>Implemented DNS via Route53, enforced HTTPS with DigiCert TLS/SSL, and controlled ingress and egress using Security Groups and Application Load Balancers in private VPCs.</li>
+                        <li>Resolved complex on-prem and AWS network routing issues for OpenSearch Serverless Dashboards.</li>
+                        <li>Executed Linux patching to remediate critical CVEs on EC2 instances and troubleshot patch failures.</li>
+                    </ul>
+                </div>
+
+                <div class="exp-group">
+                    <h3>FinOps &amp; Platform Reliability</h3>
+                    <ul class="exp-highlights">
+                        <li>Migrated ML teams from on-prem Valohai to AWS Auto Scaling Groups, delivering a $200,000 Value Improvement Plan (VIP).</li>
+                        <li>Led SageMaker cost optimization by writing Python scripts to identify orphan-tagged resources and propagate tags from UserProfiles—cutting orphan cost tags by 80%—and enforcing Notebook Instance lifecycle policies to reduce SageMaker costs by 25%.</li>
+                        <li>Led a FinOps initiative implementing S3 Lifecycle policies with Intelligent-Tiering, multi-part upload cleanup, budget alerts, and cost reports—reducing S3 spend by 25%.</li>
+                        <li>Optimized content delivery costs by 10% through custom CloudFront cache policies and TTL tuning.</li>
+                        <li>Spearheaded self-healing architectures using AWS Lambda, CloudWatch metric alarms, and SNS notifications; diagnosed and resolved a production EC2 Linux OOM throttling incident using <code>strace</code>, <code>lsof</code>, <code>netstat</code>, and memory pressure diagnostics within SLA.</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <section class="work-block split-grid">
+            <div class="split-rail">
+                <span class="section-title">Skills</span>
+            </div>
+
+            <div class="skills-columns">
+                <div class="skill-group">
+                    <h3>AWS Services</h3>
+                    <div class="tag-list">
+                        <span class="tag">IAM</span>
+                        <span class="tag">VPC</span>
+                        <span class="tag">Route53</span>
+                        <span class="tag">KMS</span>
+                        <span class="tag">Secrets Manager</span>
+                        <span class="tag">EC2</span>
+                        <span class="tag">ALB / ELB</span>
+                        <span class="tag">RDS</span>
+                        <span class="tag">DynamoDB</span>
+                        <span class="tag">SageMaker AI</span>
+                        <span class="tag">Bedrock</span>
+                    </div>
+                </div>
+
+                <div class="skill-group">
+                    <h3>Containers, IaC &amp; CI/CD</h3>
+                    <div class="tag-list">
+                        <span class="tag">Docker</span>
+                        <span class="tag">Kubernetes</span>
+                        <span class="tag">ECS / EKS</span>
+                        <span class="tag">Helm</span>
+                        <span class="tag">CloudFormation</span>
+                        <span class="tag">Terraform</span>
+                        <span class="tag">GitLab CI/CD</span>
+                        <span class="tag">GitHub Actions</span>
+                        <span class="tag">Git</span>
+                        <span class="tag">Python</span>
+                        <span class="tag">Bash / PowerShell</span>
+                    </div>
+                </div>
+
+                <div class="skill-group">
+                    <h3>Security, OS &amp; Monitoring</h3>
+                    <div class="tag-list">
+                        <span class="tag">DevSecOps</span>
+                        <span class="tag">RBAC / ABAC</span>
+                        <span class="tag">Least Privilege</span>
+                        <span class="tag">HIPAA</span>
+                        <span class="tag">TLS / SSL</span>
+                        <span class="tag">Linux (Ubuntu)</span>
+                        <span class="tag">CloudWatch</span>
+                        <span class="tag">Prometheus</span>
+                        <span class="tag">Azure AD / Entra ID</span>
+                        <span class="tag">Jira / Agile</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="work-block split-grid">
+            <div class="split-rail">
+                <span class="section-title">Credentials</span>
+            </div>
+
+            <div class="credentials-columns">
+                <div class="credential-group">
+                    <span class="label-mono">Education</span>
+                    <h3>Master of Science, Computer Science</h3>
+                    <p>University of North Carolina at Charlotte · Charlotte, NC</p>
+                </div>
+
+                <div class="credential-group">
+                    <span class="label-mono">Certifications</span>
+                    <ul class="cert-list">
+                        <li><strong>AWS Certified</strong> — Solutions Architect (Associate) &amp; Data Engineering</li>
+                        <li>GCP Compute Labs</li>
+                        <li>LinkedIn — GenAI Certified</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div>
+                    <div class="footer-brand">Sarath Chennu</div>
+                    <p class="footer-tagline">
+                        AI Platform &amp; DevOps Engineer building multi-tenant AWS, Bedrock, and Kubernetes infrastructure for regulated AI workloads.
+                    </p>
+                </div>
+                <div>
+                    <span class="footer-heading">Navigate</span>
+                    <ul class="footer-links">
+                        <li><a href="../index.html">Home</a></li>
+                        <li><a href="../blog/index.html">Engineering Blogs</a></li>
+                        <li><a href="../must-reads/index.html">Must Reads</a></li>
+                        <li><a href="index.html">Work</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <span class="footer-heading">Elsewhere</span>
+                    <ul class="footer-links">
+                        <li><a href="https://github.com/codesss009" target="_blank" rel="noopener noreferrer">GitHub &#8599;</a></li>
+                        <li>AWS Certified · SAA &amp; Data Engineering</li>
+                        <li>M.S. CS · UNC Charlotte</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 Sarath Chennu</p>
+                <p>sar.ath // Boston, MA</p>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>

@@ -1,106 +1,66 @@
-# Sarath's Personal Academic Website
+# `sar.ath` — Sarath Chennu
 
-Professional portfolio site for PhD applications, publications, and technical blog.
+Personal website and engineering notebook of **Sarath Chennu** (AI Platform & DevOps Engineer), styled with **Instrument Sans** and **IBM Plex Mono** in a Warm Paper / Warm Charcoal editorial layout with a matte obsidian colophon footer and frosted glassmorphic pill navigation.
+
+## Project Structure
+
+```text
+personal-website/
+├── index.html                  # Home (Hero, Currently, latest Writing)
+├── work/
+│   ├── index.html              # Experience, balanced skills, credentials
+│   └── experience.html         # Redirect to work/index.html
+├── content/
+│   ├── blogs/                  # Engineering Blogs Markdown sources (*.md)
+│   └── reads/                  # Must Reads Markdown sources (*.md)
+├── assets/
+│   ├── css/style.css           # Design system (Warm Paper / Charcoal + Obsidian Footer)
+│   └── img/profile.jpg
+├── scripts/
+│   ├── build_site.py           # Static site builder -> _site/ + link checker + dev server
+│   └── new_entry.py            # CLI helper to scaffold blogs & must-reads
+├── .github/workflows/
+│   └── deploy.yml              # PR validation, GitHub Pages deploy & ref rollback
+├── AGENTS.md                   # Design & architecture context for AI coding agents
+├── DEPLOYMENT.md               # Deployment & 3-tier rollback runbook
+└── requirements.txt
+```
 
 ## Quick Start
 
 ```bash
-# 1. Clone this repo
-git clone <your-repo-url>
-cd personal-website
+python3 -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
 
-# 2. Install dependencies (if using Hugo - recommended)
-# Download Hugo from https://github.com/gohugoio/hugo/releases
-
-# 3. Run locally
-hugo server -D  # or python -m http.server 8000 for basic HTML
-
-# 4. Deploy
-git push origin main  # Auto-deploys to GitHub Pages
+# Build into _site/, validate all links, and preview at http://127.0.0.1:8000
+python3 scripts/build_site.py --serve
 ```
 
-## Structure
+Strict CI build & link verification:
 
-```
-personal-website/
-├── index.html              # Homepage with intro
-├── blog/                   # Blog posts (markdown → HTML)
-│   ├── index.html         # Blog listing
-│   └── posts/             # Individual posts
-├── research/               # Publications & research
-│   ├── publications.html  # Publication list
-│   └── projects.html      # Research projects
-├── work/                   # Professional experience
-│   └── experience.html    # Resume/CV content
-├── assets/
-│   ├── css/
-│   ├── js/
-│   └── papers/            # PDF uploads
-└── README.md
+```bash
+python3 scripts/build_site.py --out _site --strict --check
 ```
 
 ## Adding Content
 
-### New Blog Post
-1. Create `blog/posts/your-post-name.html`
-2. Add to `blog/index.html` listing
-3. Commit and push
-
-### Update Publications
-1. Edit `research/publications.html`
-2. Add PDF to `assets/papers/`
-3. Commit and push
-
-## Domain Setup (Namecheap)
-
-**DNS Records to add in Namecheap:**
-
+### Engineering Blog Post
+```bash
+python3 scripts/new_entry.py blog "Zero-Trust EKS Access with IRSA"
 ```
-Type: A Record
-Host: @
-Value: 185.199.108.153
+Edit the generated file under `content/blogs/` (`_template.md` is ignored by the builder). The latest 3 posts are automatically synced onto the homepage **Writing** list during build.
 
-Type: A Record
-Host: @
-Value: 185.199.109.153
-
-Type: A Record
-Host: @
-Value: 185.199.110.153
-
-Type: A Record
-Host: @
-Value: 185.199.111.153
-
-Type: CNAME
-Host: www
-Value: <your-github-username>.github.io
+### Must Read Entry
+```bash
+python3 scripts/new_entry.py read "Designing Data-Intensive Applications" \
+  --author "Martin Kleppmann" \
+  --type Book \
+  --url "https://dataintensive.net/" \
+  --takeaway "Essential mental models for replication, consensus, and event logs."
 ```
+Add optional Markdown notes below the frontmatter in `content/reads/<slug>.md` to automatically generate a dedicated notes page at `/must-reads/<slug>.html`.
 
-**In GitHub repo:**
-- Settings → Pages → Custom domain: `sar.ath`
-- Check "Enforce HTTPS"
+## Deployment & Rollback
 
-## Deployment
-
-### GitHub Pages Setup
-1. Push code to GitHub
-2. Settings → Pages
-3. Source: Deploy from branch `main`
-4. Root directory: `/`
-5. Add custom domain: `sar.ath`
-
-## Maintenance
-
-- **Blog post**: Just add a new HTML file, update index
-- **Publication**: Edit publications.html, add PDF
-- **No database needed** - Everything is static files
-- **Fast**: Loads instantly for recruiters/professors
-- **SEO friendly**: Clean URLs, proper meta tags
-
-## Future Additions
-
-- `/teaching/` - TA work, tutorials
-- `/talks/` - Conference presentations
-- `/cv/` - Downloadable CV
-- `/contact/` - Contact form (via Formspree)
+Pushes to `main` build `_site/` via [deploy.yml](.github/workflows/deploy.yml) and deploy directly to GitHub Pages (`sar.ath`). See [DEPLOYMENT.md](DEPLOYMENT.md) for the PR validation workflow and 3-tier rollback strategy (including the `v1.0-pre-redesign` baseline tag).
