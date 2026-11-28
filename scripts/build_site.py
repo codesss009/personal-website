@@ -41,11 +41,25 @@ READS_DIR = Path("content/reads")
 STATIC_DIRS = [Path("assets"), Path("work")]
 STATIC_FILES = [Path("index.html"), Path("CNAME")]
 
+HOME_ICON_SVG = (
+    '<svg class="nav-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" '
+    'stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" '
+    'aria-hidden="true"><path d="M3 10.5L12 3l9 7.5"/>'
+    '<path d="M5 9.5V20a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1V9.5"/></svg>'
+)
+
+WORK_ICON_SVG = (
+    '<svg class="nav-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" '
+    'stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" '
+    'aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/>'
+    '<path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><path d="M3 12h18"/></svg>'
+)
+
 NAV_ITEMS = [
-    ("home", "Home", "index.html"),
-    ("blog", "Engineering Blogs", "blog/index.html"),
-    ("reads", "Must Reads", "must-reads/index.html"),
-    ("work", "Work", "work/index.html"),
+    ("home", "Home", "index.html", "icon", HOME_ICON_SVG),
+    ("blog", "Engineering Blogs", "blog/index.html", "expand", "E-Blogs"),
+    ("reads", "Must Reads", "must-reads/index.html", "expand", "Reads"),
+    ("work", "Work", "work/index.html", "icon", WORK_ICON_SVG),
 ]
 
 
@@ -157,12 +171,23 @@ def render_page(
 ) -> str:
     """Render a complete HTML page sharing the unified A24 shell."""
     prefix = "../" * depth
-    nav_links = "\n".join(
-        f'            <li><a href="{prefix}{href}"'
-        + (' class="active"' if key == active_nav else "")
-        + f">{html.escape(label)}</a></li>"
-        for key, label, href in NAV_ITEMS
-    )
+    nav_parts = []
+    for key, label, href, mode, payload in NAV_ITEMS:
+        classes = ["active"] if key == active_nav else []
+        if mode == "icon":
+            classes.append("nav-icon-pill")
+            inner = f'{payload}<span class="nav-label">{html.escape(label)}</span>'
+        else:
+            classes.append("nav-expand-pill")
+            inner = (
+                f'<span class="nav-text-short" aria-hidden="true">{html.escape(payload)}</span>'
+                f'<span class="nav-text-full">{html.escape(label)}</span>'
+            )
+        class_attr = f' class="{" ".join(classes)}"'
+        nav_parts.append(
+            f'            <li><a href="{prefix}{href}"{class_attr} aria-label="{html.escape(label)}">{inner}</a></li>'
+        )
+    nav_links = "\n".join(nav_parts)
 
     return f"""<!DOCTYPE html>
 <html lang="en">
