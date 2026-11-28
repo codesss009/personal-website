@@ -23,7 +23,7 @@ Read this file before modifying anything in this repository. It captures the sit
 The site blends **A24 editorial monograph restraint**, **Anthropic warmth & grid clarity**, and **Google glassmorphic tactile polish**.
 
 ### Typography & Measure
-- **Display & Prose**: `Instrument Sans` (`400`, `500`, `600`, `700`). Headings use `text-wrap: balance`. Body paragraphs (`.justified-copy`, `.prose p`, `.exp-highlights li`) use `max-width: 62ch` and desktop `text-align: justify; hyphens: auto;` (reverting to `text-align: left` at `<= 820px`).
+- **Display & Prose**: `Instrument Sans` (`400`, `500`, `600`, `700`). Headings use `text-wrap: balance`. Body paragraphs (`.justified-copy`, `.prose p`, `.exp-highlights li`) use `max-width: 62ch` and desktop `text-align: justify; hyphens: auto;`.
 - **Mono Metadata & Navigation**: `IBM Plex Mono` (`400`, `500`, `600`) at `12px`, `text-transform: uppercase`, `letter-spacing: 0.08em` for nav links, dates, tags, page-header kickers, and footer labels.
 - **Left-Rail Section Headings** (`.split-rail .section-title` — `Currently`, `Writing`, `Work`, `Experience`, `Skills`, `Credentials`): Pure uppercase tracked `IBM Plex Mono` (`14px`, `letter-spacing: 0.1em`, `color: var(--text)`). Do **not** add decorative colored bars, dots, or `01 /` numbers.
 
@@ -33,14 +33,20 @@ The site blends **A24 editorial monograph restraint**, **Anthropic warmth & grid
 - **Footer**: Full-bleed matte obsidian cinema black (`#121211` light / `#0D0D0C` dark, `#F7F6F2` ink, `#DF7B57` hover) anchored flush to the viewport bottom via flex-column `body`.
 
 ### Component & Anti-Slop Rules
-- **Glassmorphic Pill Nav** (`.pill-nav`): Frosted glass (`backdrop-filter: blur(20px) saturate(180%)`), specular border + ambient shadow (`--shadow-pill`), capsule hover fill, solid contrasting active pill (`Home`, `Engineering Blogs`, `Must Reads`, `Work`). Keep the top status bar removed.
+- **Glassmorphic Pill Nav** (`.pill-nav`): Frosted glass (`backdrop-filter: blur(20px) saturate(180%)`), specular border + ambient shadow (`--shadow-pill`), capsule hover fill on desktop, solid contrasting active pill (`Home`, `Engineering Blogs`, `Must Reads`, `Work`). Keep the top status bar removed.
 - **No Generic Bento / Card Slop**: Do not wrap blog list items, writing links, skills, or credentials in rounded drop-shadow cards. Use whitespace and subtle `1px` hairline borders (`--border`).
 - **No Redundant Borders**: Keep `.writing-row` bottom-bordered only (section already provides the top border).
 - **Balanced Proportions**:
-  - Hero portrait `.profile-frame` is `156px × 192px` (`136px × 168px` mobile), aligned with the `168px` left rail of `.hero-layout` and `.split-grid`.
+  - Hero portrait `.profile-frame` is `156px × 192px` desktop (`108px × 132px` mobile), aligned with the `168px` left rail of `.hero-layout` and `.split-grid`.
   - Keep the 3 skill columns in `work/index.html` balanced in pill count (`~10–11` pills each).
   - Keep AWS certifications grouped cleanly without repeating `AWS Certified`.
-- **Shared Chrome**: Navigation and the 3-column obsidian footer live in three places—keep them synchronized when changing site-wide links:
+- **Mobile Rules (`<= 900px` / `<= 820px` / `<= 460px`)**:
+  - **No mobile justification rivers**: Force `text-align: left; word-spacing: normal; hyphens: none;` below `900px`, with generous `1.65rem` (`1.5rem` at `<= 460px`) horizontal `.container` gutters and `1.56–1.62` line-height.
+  - **Mobile Pill Nav**: Keep `.pill-nav` width snug (`width: max-content`), taller (`46px` / `44px` buttons), static `19px` SVG icons for `Home` and `Work`, and full text for `Engineering Blogs` and `Must Reads`—with **no hover swaps or expansion animations** on mobile.
+  - **Mobile Work Header**: `.exp-role` (`A.I Platform Engineer`) stacks cleanly over `.exp-org` (`Boston Scientific` in `--accent`), hiding `.exp-sep`, with `.rail-sub` inline (`May 2023 – Aug 2026 · Boston, MA`).
+  - **Compact Mobile Footer**: Hide `.footer-tagline` and `.footer-heading`, and lay `.footer-links` out inline horizontally so the obsidian footer stays compact.
+- **Must Reads Attribution**: `content/reads/*.md` curates external authors' work (`author`, optional `source`, `type`, `url`, `date`, `tags`, `takeaway`). Leave the Markdown body empty (Patrick Collison style) unless adding your own personal study notes—never reprint others' full articles.
+- **Shared Chrome**: Navigation (including `.nav-icon-pill` SVGs for `Home`/`Work`) and the 3-column obsidian footer live in three places—keep them synchronized when changing site-wide links:
   1. `index.html` (depth 0)
   2. `work/index.html` (depth 1)
   3. `render_page()` in `scripts/build_site.py` (depths 1 & 2)
@@ -53,7 +59,7 @@ The site blends **A24 editorial monograph restraint**, **Anthropic warmth & grid
 index.html                      # Home (Hero, Currently, auto-synced Writing list)
 work/index.html                 # Canonical Work & Resume page
 work/experience.html            # Meta-refresh redirect to work/index.html
-assets/css/style.css            # Complete design system (light, dark, obsidian footer)
+assets/css/style.css            # Complete design system (light, dark, obsidian footer, mobile)
 assets/img/profile.jpg          # Portrait photo
 content/blogs/*.md              # Engineering Blogs Markdown sources (_template.md ignored)
 content/reads/*.md              # Must Reads Markdown sources (_template.md ignored)
@@ -81,7 +87,7 @@ python3 scripts/build_site.py --serve
 
 # Scaffold a new blog post or must-read
 python3 scripts/new_entry.py blog "Post Title"
-python3 scripts/new_entry.py read "Title" --author "Author" --type Book --url "https://..."
+python3 scripts/new_entry.py read "Title" --author "Author" --source "Publication" --type Essay --url "https://..."
 ```
 
 Always run `python3 scripts/build_site.py --out _site --strict --check` before committing any edit.
