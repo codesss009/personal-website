@@ -56,10 +56,10 @@ WORK_ICON_SVG = (
 )
 
 NAV_ITEMS = [
-    ("home", "Home", "index.html", "icon", HOME_ICON_SVG),
-    ("blog", "Engineering Blogs", "blog/index.html", "expand", "E-Blogs"),
-    ("reads", "Must Reads", "must-reads/index.html", "expand", "Reads"),
-    ("work", "Work", "work/index.html", "icon", WORK_ICON_SVG),
+    ("home", "Home", "index.html", HOME_ICON_SVG),
+    ("blog", "Engineering Blogs", "blog/index.html", ""),
+    ("reads", "Must Reads", "must-reads/index.html", ""),
+    ("work", "Work", "work/index.html", WORK_ICON_SVG),
 ]
 
 
@@ -172,18 +172,14 @@ def render_page(
     """Render a complete HTML page sharing the unified A24 shell."""
     prefix = "../" * depth
     nav_parts = []
-    for key, label, href, mode, payload in NAV_ITEMS:
+    for key, label, href, icon_svg in NAV_ITEMS:
         classes = ["active"] if key == active_nav else []
-        if mode == "icon":
+        if icon_svg:
             classes.append("nav-icon-pill")
-            inner = f'{payload}<span class="nav-label">{html.escape(label)}</span>'
+            inner = f'{icon_svg}<span class="nav-label">{html.escape(label)}</span>'
         else:
-            classes.append("nav-expand-pill")
-            inner = (
-                f'<span class="nav-text-short" aria-hidden="true">{html.escape(payload)}</span>'
-                f'<span class="nav-text-full">{html.escape(label)}</span>'
-            )
-        class_attr = f' class="{" ".join(classes)}"'
+            inner = html.escape(label)
+        class_attr = f' class="{" ".join(classes)}"' if classes else ""
         nav_parts.append(
             f'            <li><a href="{prefix}{href}"{class_attr} aria-label="{html.escape(label)}">{inner}</a></li>'
         )

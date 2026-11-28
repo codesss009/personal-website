@@ -165,8 +165,7 @@ h1, h2, h3, h4 {
     color: var(--bg);
 }
 
-.nav-icon,
-.nav-text-short {
+.nav-icon {
     display: none;
 }
 
@@ -909,94 +908,42 @@ h1, h2, h3, h4 {
 
     .pill-nav {
         top: 0.85rem;
-        max-width: calc(100% - 1rem);
+        width: calc(100% - 1.5rem);
+        max-width: 460px;
         padding: 0.36rem;
-        overflow-x: auto;
-        scrollbar-width: none;
-        -ms-overflow-style: none;
-    }
-
-    .pill-nav::-webkit-scrollbar {
-        display: none;
     }
 
     .pill-nav ul {
-        gap: 0.2rem;
+        width: 100%;
+        justify-content: space-between;
+        gap: 0.25rem;
     }
 
     .pill-nav a {
         font-size: 11px;
-        letter-spacing: 0.05em;
+        letter-spacing: 0.04em;
         height: 40px;
+        padding: 0 0.85rem;
+        justify-content: center;
+    }
+
+    .pill-nav a:hover {
+        transform: none;
     }
 
     .pill-nav a.nav-icon-pill {
-        position: relative;
-        min-width: 56px;
-        padding: 0 0.65rem;
-        justify-content: center;
+        width: 44px;
+        padding: 0;
     }
 
     .pill-nav a.nav-icon-pill .nav-icon {
         display: block;
         width: 17px;
         height: 17px;
-        transition: opacity 0.2s var(--ease), transform 0.2s var(--ease);
     }
 
     .pill-nav a.nav-icon-pill .nav-label {
-        position: absolute;
-        inset: 0;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        opacity: 0;
-        transform: scale(0.86);
-        transition: opacity 0.2s var(--ease), transform 0.2s var(--ease);
-    }
-
-    .pill-nav a.nav-icon-pill:hover .nav-icon,
-    .pill-nav a.nav-icon-pill:focus-visible .nav-icon {
-        opacity: 0;
-        transform: scale(0.75);
-    }
-
-    .pill-nav a.nav-icon-pill:hover .nav-label,
-    .pill-nav a.nav-icon-pill:focus-visible .nav-label {
-        opacity: 1;
-        transform: scale(1);
-    }
-
-    .pill-nav a.nav-expand-pill {
-        padding: 0 0.9rem;
-    }
-
-    .pill-nav a.nav-expand-pill .nav-text-short {
-        display: inline-block;
-        max-width: 72px;
-        opacity: 1;
-        overflow: hidden;
-        transition: max-width 0.3s var(--ease), opacity 0.2s var(--ease);
-    }
-
-    .pill-nav a.nav-expand-pill .nav-text-full {
-        display: inline-block;
-        max-width: 0;
-        opacity: 0;
-        overflow: hidden;
-        transition: max-width 0.32s var(--ease), opacity 0.24s var(--ease);
-    }
-
-    .pill-nav a.nav-expand-pill:hover .nav-text-short,
-    .pill-nav a.nav-expand-pill:focus-visible .nav-text-short {
-        max-width: 0;
-        opacity: 0;
-    }
-
-    .pill-nav a.nav-expand-pill:hover .nav-text-full,
-    .pill-nav a.nav-expand-pill:focus-visible .nav-text-full {
-        max-width: 170px;
-        opacity: 1;
+        display: none;
     }
 
     .page-main {
@@ -1179,23 +1126,20 @@ h1, h2, h3, h4 {
     }
 
     .pill-nav {
-        max-width: calc(100% - 1rem);
+        width: calc(100% - 1.25rem);
         padding: 0.32rem;
     }
 
     .pill-nav a {
         font-size: 10.5px;
-        letter-spacing: 0.04em;
+        letter-spacing: 0.03em;
         height: 38px;
+        padding: 0 0.72rem;
     }
 
     .pill-nav a.nav-icon-pill {
-        min-width: 50px;
-        padding: 0 0.5rem;
-    }
-
-    .pill-nav a.nav-expand-pill {
-        padding: 0 0.78rem;
+        width: 40px;
+        padding: 0;
     }
 
     .page-main {
