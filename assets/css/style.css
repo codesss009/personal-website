@@ -1057,6 +1057,47 @@ h1, h2, h3, h4 {
         -webkit-overflow-scrolling: touch;
     }
 
+    .rail-sub {
+        margin-top: 0.3rem;
+    }
+
+    .rail-sub br {
+        display: none;
+    }
+
+    .rail-loc::before {
+        content: " · ";
+    }
+
+    .exp-title {
+        margin-bottom: 0.35rem;
+    }
+
+    .exp-sep {
+        display: none;
+    }
+
+    .exp-role {
+        display: block;
+        font-size: 1.32rem;
+        line-height: 1.2;
+        letter-spacing: -0.02em;
+    }
+
+    .exp-org {
+        display: block;
+        font-size: 1rem;
+        font-weight: 500;
+        color: var(--accent);
+        margin-top: 0.2rem;
+    }
+
+    .exp-company {
+        font-size: 0.92rem;
+        line-height: 1.5;
+        margin-bottom: 1.5rem;
+    }
+
     .exp-highlights li {
         font-size: 0.94rem;
         line-height: 1.56;
