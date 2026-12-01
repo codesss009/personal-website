@@ -1,0 +1,6 @@
+[build]
+  command = "pip install -r requirements.txt && python3 scripts/build_site.py --out _site --strict --check"
+  publish = "_site"
+
+[build.environment]
+  PYTHON_VERSION = "3.12"

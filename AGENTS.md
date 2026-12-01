@@ -66,10 +66,13 @@ content/reads/*.md              # Must Reads Markdown sources (_template.md igno
 scripts/build_site.py           # Declarative static builder -> _site/ + link checker + dev server
 scripts/new_entry.py            # CLI scaffolder for new blog/must-read Markdown files
 .github/workflows/deploy.yml    # PR check + GitHub Pages deploy + ref rollback workflow
+netlify.toml                    # Netlify build config (installs deps, builds _site/, publishes _site/)
 DEPLOYMENT.md                   # Release & 3-tier rollback runbook
 ```
 
-Note: `main` is **source-only** (`_site/` and `.venv/` are gitignored). Do not commit generated HTML into `blog/` or `_site/`—GitHub Actions builds `_site/` and deploys via `actions/deploy-pages@v4`.
+Note: `main` is **source-only** (`_site/` and `.venv/` are gitignored). Do not commit generated HTML into `blog/`, `must-reads/`, or `_site/`—GitHub Actions and Netlify both build `_site/` from source.
+
+> **Deployment Gotcha (Netlify vs. GitHub Pages):** Because `blog/` and `must-reads/` are only generated into `_site/` by `scripts/build_site.py`, any static host (like Netlify) that serves the raw repo root instead of building and publishing `_site/` will serve `index.html` and `work/` normally while **404ing on `blog/` and `must-reads/`**. Keep `netlify.toml` intact (`command` building `_site/` + `publish = "_site"`), and keep any future hosting configs aligned with `.github/workflows/deploy.yml` and `requirements.txt`.
 
 ---
 
