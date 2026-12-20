@@ -2,7 +2,7 @@
 
 ## Architecture Overview
 
-`main` is **source-only** (`index.html`, `work/`, `assets/`, `content/blogs/*.md`, `content/reads/*.md`, `scripts/`).
+`main` is **source-only** (`index.html`, `work/`, `assets/`, `content/blogs/*.md`, `scripts/`).
 GitHub Actions builds the full static site into `_site/` using `scripts/build_site.py` and deploys that artifact directly to GitHub Pages via `actions/deploy-pages@v4`—with **no bot commits pushed back to `main`**.
 
 ---
@@ -29,7 +29,7 @@ python3 scripts/build_site.py --out _site --strict --check
 
 ## Standard Release Workflow
 
-1. Create a branch for changes (new blog post, must-read, or styling update):
+1. Create a branch for changes (new blog post, open-source update, or styling tweak):
    ```bash
    git checkout -b feat/my-update
    ```

@@ -25,7 +25,7 @@ The site blends **A24 editorial monograph restraint**, **Anthropic warmth & grid
 ### Typography & Measure
 - **Display & Prose**: `Instrument Sans` (`400`, `500`, `600`, `700`). Headings use `text-wrap: balance`. Body paragraphs (`.justified-copy`, `.prose p`, `.exp-highlights li`) use `max-width: 62ch` and desktop `text-align: justify; hyphens: auto;`.
 - **Mono Metadata & Navigation**: `IBM Plex Mono` (`400`, `500`, `600`) at `12px`, `text-transform: uppercase`, `letter-spacing: 0.08em` for nav links, dates, tags, page-header kickers, and footer labels.
-- **Left-Rail Section Headings** (`.split-rail .section-title` — `Currently`, `Writing`, `Work`, `Experience`, `Skills`, `Credentials`): Pure uppercase tracked `IBM Plex Mono` (`14px`, `letter-spacing: 0.1em`, `color: var(--text)`). Do **not** add decorative colored bars, dots, or `01 /` numbers.
+- **Left-Rail Section Headings** (`.split-rail .section-title` — `Currently`, `Open Source`, `Writing`, `Work`, `Experience`, `Skills`, `Credentials`): Pure uppercase tracked `IBM Plex Mono` (`14px`, `letter-spacing: 0.1em`, `color: var(--text)`). Do **not** add decorative colored bars, dots, or `01 /` numbers.
 
 ### Palette & Surfaces
 - **Light Mode (Warm Paper)**: `--bg: #FAF9F5`, `--surface: #F3F1EA`, `--text: #181817`, `--text-muted: #66635C`, `--accent: #B8502B` (terracotta).
@@ -33,7 +33,7 @@ The site blends **A24 editorial monograph restraint**, **Anthropic warmth & grid
 - **Footer**: Full-bleed matte obsidian cinema black (`#121211` light / `#0D0D0C` dark, `#F7F6F2` ink, `#DF7B57` hover) anchored flush to the viewport bottom via flex-column `body`.
 
 ### Component & Anti-Slop Rules
-- **Glassmorphic Pill Nav** (`.pill-nav`): Frosted glass (`backdrop-filter: blur(20px) saturate(180%)`), specular border + ambient shadow (`--shadow-pill`), capsule hover fill on desktop, solid contrasting active pill (`Home`, `Engineering Blogs`, `Must Reads`, `Work`). Keep the top status bar removed.
+- **Glassmorphic Pill Nav** (`.pill-nav`): Frosted glass (`backdrop-filter: blur(20px) saturate(180%)`), specular border + ambient shadow (`--shadow-pill`), capsule hover fill on desktop, solid contrasting active pill (`Home`, `Engineering Blogs`, `Open Source`, `Work`). Keep the top status bar removed.
 - **No Generic Bento / Card Slop**: Do not wrap blog list items, writing links, skills, or credentials in rounded drop-shadow cards. Use whitespace and subtle `1px` hairline borders (`--border`).
 - **No Redundant Borders**: Keep `.writing-row` bottom-bordered only (section already provides the top border).
 - **Balanced Proportions**:
@@ -42,10 +42,10 @@ The site blends **A24 editorial monograph restraint**, **Anthropic warmth & grid
   - Keep AWS certifications grouped cleanly without repeating `AWS Certified`.
 - **Mobile Rules (`<= 900px` / `<= 820px` / `<= 460px`)**:
   - **No mobile justification rivers**: Force `text-align: left; word-spacing: normal; hyphens: none;` below `900px`, with generous `1.65rem` (`1.5rem` at `<= 460px`) horizontal `.container` gutters and `1.56–1.62` line-height.
-  - **Mobile Pill Nav**: Keep `.pill-nav` width snug (`width: max-content`), taller (`46px` / `44px` buttons), static `19px` SVG icons for `Home` and `Work`, and full text for `Engineering Blogs` and `Must Reads`—with **no hover swaps or expansion animations** on mobile.
+  - **Mobile Pill Nav**: Keep `.pill-nav` width snug (`width: max-content`), taller (`46px` / `44px` buttons), static `19px` SVG icons for `Home` and `Work`, and full text for `Engineering Blogs` and `Open Source`—with **no hover swaps or expansion animations** on mobile.
   - **Mobile Work Header**: `.exp-role` (`A.I Platform Engineer`) stacks cleanly over `.exp-org` (`Boston Scientific` in `--accent`), hiding `.exp-sep`, with `.rail-sub` inline (`May 2023 – Aug 2026 · Boston, MA`).
   - **Compact Mobile Footer**: Hide `.footer-tagline` and `.footer-heading`, and lay `.footer-links` out inline horizontally so the obsidian footer stays compact.
-- **Must Reads Attribution**: `content/reads/*.md` curates external authors' work (`author`, optional `source`, `type`, `url`, `date`, `tags`, `takeaway`). Leave the Markdown body empty (Patrick Collison style) unless adding your own personal study notes—never reprint others' full articles.
+- **Open Source Two-Tier Hierarchy**: Keep featured repos (`kyl`, `agent-kit (music-agent)`) at full editorial weight and native macOS utilities (`token-bar`, `clean-thy-mac`) visibly quieter and compact, linking straight to GitHub. No cards, icons, or drop shadows.
 - **Shared Chrome**: Navigation (including `.nav-icon-pill` SVGs for `Home`/`Work`) and the 3-column obsidian footer live in three places—keep them synchronized when changing site-wide links:
   1. `index.html` (depth 0)
   2. `work/index.html` (depth 1)
@@ -56,23 +56,22 @@ The site blends **A24 editorial monograph restraint**, **Anthropic warmth & grid
 ## 3. Repository Map
 
 ```text
-index.html                      # Home (Hero, Currently, auto-synced Writing list)
+index.html                      # Home (Hero, Currently, Open Source, auto-synced Writing list)
 work/index.html                 # Canonical Work & Resume page
 work/experience.html            # Meta-refresh redirect to work/index.html
 assets/css/style.css            # Complete design system (light, dark, obsidian footer, mobile)
 assets/img/profile.jpg          # Portrait photo
 content/blogs/*.md              # Engineering Blogs Markdown sources (_template.md ignored)
-content/reads/*.md              # Must Reads Markdown sources (_template.md ignored)
 scripts/build_site.py           # Declarative static builder -> _site/ + link checker + dev server
-scripts/new_entry.py            # CLI scaffolder for new blog/must-read Markdown files
+scripts/new_entry.py            # CLI scaffolder for new blog Markdown files
 .github/workflows/deploy.yml    # PR check + GitHub Pages deploy + ref rollback workflow
 netlify.toml                    # Netlify build config (installs deps, builds _site/, publishes _site/)
 DEPLOYMENT.md                   # Release & 3-tier rollback runbook
 ```
 
-Note: `main` is **source-only** (`_site/` and `.venv/` are gitignored). Do not commit generated HTML into `blog/`, `must-reads/`, or `_site/`—GitHub Actions and Netlify both build `_site/` from source.
+Note: `main` is **source-only** (`_site/` and `.venv/` are gitignored). Do not commit generated HTML into `blog/`, `open-source/`, or `_site/`—GitHub Actions and Netlify both build `_site/` from source.
 
-> **Deployment Gotcha (Netlify vs. GitHub Pages):** Because `blog/` and `must-reads/` are only generated into `_site/` by `scripts/build_site.py`, any static host (like Netlify) that serves the raw repo root instead of building and publishing `_site/` will serve `index.html` and `work/` normally while **404ing on `blog/` and `must-reads/`**. Keep `netlify.toml` intact (`command` building `_site/` + `publish = "_site"`), and keep any future hosting configs aligned with `.github/workflows/deploy.yml` and `requirements.txt`.
+> **Deployment Gotcha (Netlify vs. GitHub Pages):** Because `blog/` and `open-source/` are only generated into `_site/` by `scripts/build_site.py`, any static host (like Netlify) that serves the raw repo root instead of building and publishing `_site/` will serve `index.html` and `work/` normally while **404ing on `blog/` and `open-source/`**. Keep `netlify.toml` intact (`command` building `_site/` + `publish = "_site"`), and keep any future hosting configs aligned with `.github/workflows/deploy.yml` and `requirements.txt`.
 
 ---
 
@@ -88,9 +87,8 @@ python3 scripts/build_site.py --out _site --strict --check
 # Build and preview locally at http://127.0.0.1:8000
 python3 scripts/build_site.py --serve
 
-# Scaffold a new blog post or must-read
+# Scaffold a new blog post
 python3 scripts/new_entry.py blog "Post Title"
-python3 scripts/new_entry.py read "Title" --author "Author" --source "Publication" --type Essay --url "https://..."
 ```
 
 Always run `python3 scripts/build_site.py --out _site --strict --check` before committing any edit.

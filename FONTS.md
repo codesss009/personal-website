@@ -5,7 +5,7 @@
 Configured in [style.css](assets/css/style.css):
 
 - **Editorial Display & Body**: `Instrument Sans` (`400`, `500`, `600`, `700`) — clean geometric-humanist proportions with subtle sculptural terminals. Body prose is constrained to `64ch` (`60ch–65ch` editorial measure).
-- **Labels, Navigation, Dates & Code**: `IBM Plex Mono` (`400`, `500`, `600`) — styled at `12px`, `text-transform: uppercase`, `letter-spacing: 0.08em` for section headers (`HOME`, `ENGINEERING BLOGS`, `MUST READS`, `WORK`, `CURRENTLY`), dates, and tags.
+- **Labels, Navigation, Dates & Code**: `IBM Plex Mono` (`400`, `500`, `600`) — styled at `12px`, `text-transform: uppercase`, `letter-spacing: 0.08em` for section headers (`HOME`, `ENGINEERING BLOGS`, `OPEN SOURCE`, `WORK`, `CURRENTLY`), dates, and tags.
 
 ## Surface & Ink Tokens
 
