@@ -25,7 +25,7 @@ The site blends **A24 editorial monograph restraint**, **Anthropic warmth & grid
 ### Typography & Measure
 - **Display & Prose**: `Instrument Sans` (`400`, `500`, `600`, `700`). Headings use `text-wrap: balance`. Body paragraphs (`.justified-copy`, `.prose p`, `.exp-highlights li`) use `max-width: 62ch` and desktop `text-align: justify; hyphens: auto;`.
 - **Mono Metadata & Navigation**: `IBM Plex Mono` (`400`, `500`, `600`) at `12px`, `text-transform: uppercase`, `letter-spacing: 0.08em` for nav links, dates, tags, page-header kickers, and footer labels.
-- **Left-Rail Section Headings** (`.split-rail .section-title` — `Currently`, `Open Source`, `Writing`, `Work`, `Experience`, `Skills`, `Credentials`): Pure uppercase tracked `IBM Plex Mono` (`14px`, `letter-spacing: 0.1em`, `color: var(--text)`). Do **not** add decorative colored bars, dots, or `01 /` numbers.
+- **Left-Rail Section Headings** (`.split-rail .section-title` — `Currently`, `Open Source`, `Writing`, `Work`, `Experience`, `Stack`, `Credentials`): Pure uppercase tracked `IBM Plex Mono` (`14px`, `letter-spacing: 0.1em`, `color: var(--text)`). Do **not** add decorative colored bars, dots, or `01 /` numbers.
 
 ### Palette & Surfaces
 - **Light Mode (Warm Paper)**: `--bg: #FAF9F5`, `--surface: #F3F1EA`, `--text: #181817`, `--text-muted: #66635C`, `--accent: #B8502B` (terracotta).
@@ -38,12 +38,12 @@ The site blends **A24 editorial monograph restraint**, **Anthropic warmth & grid
 - **No Redundant Borders**: Keep `.writing-row` bottom-bordered only (section already provides the top border).
 - **Balanced Proportions**:
   - Hero portrait `.profile-frame` is `156px × 192px` desktop (`108px × 132px` mobile), aligned with the `168px` left rail of `.hero-layout` and `.split-grid`.
-  - Keep the 3 skill columns in `work/index.html` balanced in pill count (`~10–11` pills each).
+  - Keep the `Stack` section in `work/index.html` as a quiet 3-row hairline `<dl>` (no tag-pill cloud or junior filler like `Git`/`Jira`).
   - Keep AWS certifications grouped cleanly without repeating `AWS Certified`.
 - **Mobile Rules (`<= 900px` / `<= 820px` / `<= 460px`)**:
   - **No mobile justification rivers**: Force `text-align: left; word-spacing: normal; hyphens: none;` below `900px`, with generous `1.65rem` (`1.5rem` at `<= 460px`) horizontal `.container` gutters and `1.56–1.62` line-height.
   - **Mobile Pill Nav**: Keep `.pill-nav` width snug (`width: max-content`), taller (`46px` / `44px` buttons), static `19px` SVG icons for `Home` and `Work`, and full text for `Engineering Blogs` and `Open Source`—with **no hover swaps or expansion animations** on mobile.
-  - **Mobile Work Header**: `.exp-role` (`A.I Platform Engineer`) stacks cleanly over `.exp-org` (`Boston Scientific` in `--accent`), hiding `.exp-sep`, with `.rail-sub` inline (`May 2023 – Aug 2026 · Boston, MA`).
+  - **Mobile Work Header**: `.exp-org` (`Boston Scientific`) stacks cleanly over `.exp-role` (`A.I Platform Engineer` in `--accent`, no vertical divider), with `.rail-sub` inline (`May 2023 – Aug 2026 · Boston, MA`).
   - **Compact Mobile Footer**: Hide `.footer-tagline` and `.footer-heading`, and lay `.footer-links` out inline horizontally so the obsidian footer stays compact.
 - **Open Source Two-Tier Hierarchy**: Keep featured repos (`kyl`, `agent-kit (music-agent)`) at full editorial weight and native macOS utilities (`token-bar`, `clean-thy-mac`) visibly quieter and compact, linking straight to GitHub. No cards, icons, or drop shadows.
 - **Shared Chrome**: Navigation (including `.nav-icon-pill` SVGs for `Home`/`Work`) and the 3-column obsidian footer live in three places—keep them synchronized when changing site-wide links:

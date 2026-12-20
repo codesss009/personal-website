@@ -418,8 +418,13 @@ h1, h2, h3, h4 {
 }
 
 .source-sub {
+    font-family: var(--font-mono);
+    font-size: 0.72em;
     font-weight: 400;
+    letter-spacing: 0.01em;
     color: var(--text-muted);
+    margin-left: 0.3rem;
+    transition: color 0.2s var(--ease);
 }
 
 .source-desc {
@@ -589,6 +594,22 @@ h1, h2, h3, h4 {
 .entry-item h2 a:hover,
 .entry-item h3 a:hover {
     color: var(--accent);
+}
+
+.entry-item h2 .source-sub {
+    display: inline-block;
+    font-size: 0.6em;
+    line-height: 1;
+    letter-spacing: 0.03em;
+    margin-left: 0.65rem;
+    padding-left: 0.65rem;
+    border-left: 1px solid var(--border-strong);
+    vertical-align: middle;
+    transform: translateY(-0.08em);
+}
+
+.entry-item h2 a:hover .source-sub {
+    color: var(--text);
 }
 
 .entry-summary {
@@ -901,6 +922,21 @@ h1, h2, h3, h4 {
     margin-bottom: 0.3rem;
 }
 
+.exp-role {
+    display: inline-block;
+    font-family: var(--font-mono);
+    font-size: 0.6em;
+    font-weight: 400;
+    line-height: 1;
+    letter-spacing: 0.03em;
+    color: var(--text-muted);
+    margin-left: 0.65rem;
+    padding-left: 0.65rem;
+    border-left: 1px solid var(--border-strong);
+    vertical-align: middle;
+    transform: translateY(-0.08em);
+}
+
 .exp-company {
     font-size: 1rem;
     color: var(--text-muted);
@@ -955,19 +991,41 @@ h1, h2, h3, h4 {
     border-radius: 3px;
 }
 
-.skills-columns {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 2.25rem;
+.stack-list {
+    max-width: var(--measure);
 }
 
-.skill-group h3 {
+.stack-row {
+    display: grid;
+    grid-template-columns: 140px minmax(0, 1fr);
+    gap: 1.5rem;
+    align-items: baseline;
+    padding: 0.9rem 0;
+    border-bottom: 1px solid var(--border);
+}
+
+.stack-row:first-child {
+    padding-top: 0.1rem;
+}
+
+.stack-row:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+}
+
+.stack-label {
     font-family: var(--font-mono);
     font-size: 12px;
     text-transform: uppercase;
     letter-spacing: 0.08em;
+    font-weight: 500;
     color: var(--text-muted);
-    margin-bottom: 0.85rem;
+}
+
+.stack-values {
+    font-size: 0.96rem;
+    line-height: 1.62;
+    color: var(--text);
 }
 
 .credentials-columns {
@@ -1298,23 +1356,26 @@ h1, h2, h3, h4 {
         margin-bottom: 0.35rem;
     }
 
-    .exp-sep {
-        display: none;
-    }
-
-    .exp-role {
+    .exp-org {
         display: block;
         font-size: 1.32rem;
         line-height: 1.2;
         letter-spacing: -0.02em;
     }
 
-    .exp-org {
+    .exp-role {
         display: block;
+        font-family: var(--font-sans);
         font-size: 1rem;
         font-weight: 500;
+        line-height: 1.35;
+        letter-spacing: normal;
         color: var(--accent);
         margin-top: 0.2rem;
+        margin-left: 0;
+        padding-left: 0;
+        border-left: none;
+        transform: none;
     }
 
     .exp-company {
@@ -1374,7 +1435,12 @@ h1, h2, h3, h4 {
         gap: 0.15rem;
     }
 
-    .skills-columns,
+    .stack-row {
+        grid-template-columns: 1fr;
+        gap: 0.28rem;
+        padding: 0.78rem 0;
+    }
+
     .credentials-columns {
         grid-template-columns: 1fr;
         gap: 1.35rem;

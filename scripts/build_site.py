@@ -236,7 +236,7 @@ def render_page(
             </div>
             <div class="footer-bottom">
                 <p>&copy; 2026 Sarath Chennu</p>
-                <p>sar.ath // Boston, MA</p>
+                <p>Boston, MA</p>
             </div>
         </div>
     </footer>
@@ -421,7 +421,7 @@ def build_open_source(out_dir: Path) -> None:
                     <div class="post-meta">
                         <span>Computer Vision · Python · 2026</span>
                     </div>
-                    <h2><a href="https://github.com/codesss009/kyl" target="_blank" rel="noopener noreferrer">kyl — Know Your Lens</a></h2>
+                    <h2><a href="https://github.com/codesss009/kyl" target="_blank" rel="noopener noreferrer">kyl<span class="source-sub">Know Your Lens</span></a></h2>
                     <p class="entry-summary">
                         Estimates your eyeglass prescription (diopters) from a phone photo taken through
                         a checkerboard pattern. Combines basic thin-lens physics with a fine-tuned vision
@@ -449,7 +449,7 @@ def build_open_source(out_dir: Path) -> None:
                     <div class="post-meta">
                         <span>AI Agents · Python · 2026</span>
                     </div>
-                    <h2><a href="https://github.com/codesss009/agent-kit" target="_blank" rel="noopener noreferrer">agent-kit <span class="source-sub">(music-agent)</span></a></h2>
+                    <h2><a href="https://github.com/codesss009/agent-kit" target="_blank" rel="noopener noreferrer">agent-kit<span class="source-sub">music-agent</span></a></h2>
                     <p class="entry-summary">
                         A home for practical, local-first AI agents that automate everyday macOS workflows
                         without handing over full control. Its flagship agent, <code>music-agent</code>,
@@ -483,9 +483,9 @@ def build_open_source(out_dir: Path) -> None:
                             <span class="utility-stack">Objective-C · macOS 14+</span>
                         </div>
                         <p class="utility-summary">
-                            A ~160 KB native menu bar widget showing daily AI token usage, cache hit ratio, cost,
-                            and Antigravity quota limits across <code>agy</code> and OpenCode. Reads local SQLite
-                            databases directly—no background daemon and zero LLM tokens spent.
+                            A tiny macOS menu bar widget that shows your daily AI token usage, cache hits,
+                            cost, and remaining quota across Antigravity and OpenCode. Reads local logs
+                            directly with zero LLM tokens spent.
                         </p>
                         <a class="text-link" href="https://github.com/codesss009/agent-kit/tree/main/utilities/token-bar" target="_blank" rel="noopener noreferrer">View on GitHub &#8599;</a>
                     </article>
@@ -496,9 +496,9 @@ def build_open_source(out_dir: Path) -> None:
                             <span class="utility-stack">Swift 6 · macOS 14+</span>
                         </div>
                         <p class="utility-summary">
-                            A ~2 MB native SwiftUI cleanup app that surfaces Xcode caches, old installers, and
-                            hidden app bloat, then waits for your approval before moving anything to Trash.
-                            Hard-coded denylist protects personal files, zero telemetry, 11 automated tests.
+                            A ~2 MB native macOS app that finds Xcode caches, old installers, and leftover
+                            app bloat, then waits for your approval before moving anything to Trash.
+                            Built-in safeguards keep personal files untouched, with zero telemetry.
                         </p>
                         <a class="text-link" href="https://github.com/codesss009/clean-thy-mac" target="_blank" rel="noopener noreferrer">View on GitHub &#8599;</a>
                     </article>
