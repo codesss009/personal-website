@@ -189,40 +189,11 @@ h1, h2, h3, h4 {
 
 /* Hero Section */
 .hero {
-    padding: 2rem 0 4rem;
+    padding: 1.5rem 0 3.75rem;
 }
 
-.hero-layout {
-    display: grid;
-    grid-template-columns: 168px minmax(0, 1fr);
-    gap: 3.5rem;
-    align-items: start;
-}
-
-.profile-container {
-    width: 156px;
-}
-
-.profile-frame {
-    width: 156px;
-    height: 192px;
-    border-radius: 8px;
-    overflow: hidden;
-    border: 1px solid var(--border);
-    background: var(--surface);
-}
-
-.profile-img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    display: block;
-    filter: saturate(0.9) contrast(1.03);
-    transition: filter 0.35s var(--ease);
-}
-
-.profile-frame:hover .profile-img {
-    filter: saturate(1.04) contrast(1.02);
+.hero-rail {
+    padding-top: 0.72rem;
 }
 
 .hero-content {
@@ -1236,24 +1207,27 @@ h1, h2, h3, h4 {
         padding: 0.5rem 0 2.15rem;
     }
 
-    .hero-layout,
     .split-grid {
         grid-template-columns: 1fr;
         gap: 0.85rem;
     }
 
-    .hero-layout {
-        gap: 1.25rem;
+    .hero-rail {
+        padding-top: 0;
+        display: flex;
+        align-items: baseline;
+        gap: 0.55rem;
     }
 
-    .profile-container {
-        width: 108px;
+    .hero-rail .rail-sub {
+        margin-top: 0;
+        display: inline-flex;
+        align-items: baseline;
+        gap: 0.55rem;
     }
 
-    .profile-frame {
-        width: 108px;
-        height: 132px;
-        border-radius: 8px;
+    .hero-rail .rail-sub::before {
+        content: "·";
     }
 
     .hero h1 {

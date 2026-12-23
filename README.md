@@ -62,7 +62,7 @@ personal-website/
 │   └── blogs/                  # Engineering Blogs Markdown sources (*.md)
 ├── assets/
 │   ├── css/style.css           # Design system (Warm Paper / Charcoal + Obsidian Footer)
-│   └── img/profile.jpg
+│   └── img/profile.jpg         # Retained in repo (not displayed on page)
 ├── scripts/
 │   ├── build_site.py           # Static site builder -> _site/ + link checker + dev server
 │   └── new_entry.py            # CLI helper to scaffold blog posts

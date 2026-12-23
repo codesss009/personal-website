@@ -37,7 +37,7 @@ The site blends **A24 editorial monograph restraint**, **Anthropic warmth & grid
 - **No Generic Bento / Card Slop**: Do not wrap blog list items, writing links, skills, or credentials in rounded drop-shadow cards. Use whitespace and subtle `1px` hairline borders (`--border`).
 - **No Redundant Borders**: Keep `.writing-row` bottom-bordered only (section already provides the top border).
 - **Balanced Proportions**:
-  - Hero portrait `.profile-frame` is `156px × 192px` desktop (`108px × 132px` mobile), aligned with the `168px` left rail of `.hero-layout` and `.split-grid`.
+  - Hero uses a **photo-free** `.split-grid` (`sar.ath` / `Boston, MA` in the `168px` left rail, aligned vertically with `Currently`, `Open Source`, and `Writing`). Keep `assets/img/profile.jpg` retained in the repo even though it is not rendered on the page.
   - Keep the `Stack` section in `work/index.html` as a quiet 3-row hairline `<dl>` (no tag-pill cloud or junior filler like `Git`/`Jira`).
   - Keep AWS certifications grouped cleanly without repeating `AWS Certified`.
 - **Mobile Rules (`<= 900px` / `<= 820px` / `<= 460px`)**:
@@ -60,7 +60,7 @@ index.html                      # Home (Hero, Currently, Open Source, auto-synce
 work/index.html                 # Canonical Work & Resume page
 work/experience.html            # Meta-refresh redirect to work/index.html
 assets/css/style.css            # Complete design system (light, dark, obsidian footer, mobile)
-assets/img/profile.jpg          # Portrait photo
+assets/img/profile.jpg          # Retained in repo (not rendered on page)
 content/blogs/*.md              # Engineering Blogs Markdown sources (_template.md ignored)
 scripts/build_site.py           # Declarative static builder -> _site/ + link checker + dev server
 scripts/new_entry.py            # CLI scaffolder for new blog Markdown files
