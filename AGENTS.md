@@ -37,7 +37,7 @@ The site blends **A24 editorial monograph restraint**, **Anthropic warmth & grid
 - **No Generic Bento / Card Slop**: Do not wrap blog list items, writing links, skills, or credentials in rounded drop-shadow cards. Use whitespace and subtle `1px` hairline borders (`--border`).
 - **No Redundant Borders**: Keep `.writing-row` bottom-bordered only (section already provides the top border).
 - **Balanced Proportions**:
-  - Hero uses a **photo-free** `.split-grid` (`sar.ath` / `Boston, MA` in the `168px` left rail, aligned vertically with `Currently`, `Open Source`, and `Writing`). Keep `assets/img/profile.jpg` retained in the repo even though it is not rendered on the page.
+  - Hero uses a **photo-free** `.split-grid` with a clean empty `168px` left rail so `Sarath Chennu` aligns vertically with `Currently`, `Open Source`, and `Writing` (do **not** render `sar.ath` in the hero rail). Keep `assets/img/profile.jpg` retained in the repo even though it is not rendered on the page.
   - Keep the `Stack` section in `work/index.html` as a quiet 3-row hairline `<dl>` (no tag-pill cloud or junior filler like `Git`/`Jira`).
   - Keep AWS certifications grouped cleanly without repeating `AWS Certified`.
 - **Mobile Rules (`<= 900px` / `<= 820px` / `<= 460px`)**:
