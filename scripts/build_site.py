@@ -24,7 +24,6 @@ import html
 import http.server
 import re
 import shutil
-import socketserver
 import subprocess
 import sys
 from datetime import date, datetime
@@ -193,7 +192,7 @@ def render_page(
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>{html.escape(title)}</title>
     <meta name="description" content="{html.escape(description)}">
-    <link rel="stylesheet" href="{prefix}assets/css/style.css">
+    <link rel="stylesheet" href="{prefix}assets/css/style.css?v=20261224c">
 </head>
 <body>
 
@@ -429,19 +428,21 @@ def build_open_source(out_dir: Path) -> None:
                     </p>
                     <ul class="source-points">
                         <li>Naive neural networks get fooled when photos are resized to <code>224&times;224</code>, losing the magnification that actually reveals lens strength. <code>kyl</code> calibrates pixel scale against an unlensed reference crop first, using chessboard corners with a 2D FFT fallback for blurry or glary shots.</li>
-                        <li>Trained <code>ConvNeXt-Tiny</code> on 2,500 synthetic checkerboard images with realistic phone mess—glare, blur, tilt, and uneven crops—so the model learns actual optical distortion instead of memorizing edges.</li>
+                        <li>Trained <code>ConvNeXt-Tiny</code> on 2,500 synthetic checkerboard images with realistic phone-camera artifacts (glare, blur, tilt, and uneven crops) so the model learns actual optical distortion instead of memorizing edges.</li>
                         <li>Every run prints both the model estimate and a direct physics check side by side: <strong>~0.10 D</strong> error on held-out synthetic tests, and within <strong>0.19&ndash;0.32 D</strong> of the physics check on real iPhone photos (-3 D to -4.25 D lenses).</li>
                     </ul>
-                    <div class="tag-list">
-                        <span class="tag">Python</span>
-                        <span class="tag">PyTorch</span>
-                        <span class="tag">ConvNeXt-Tiny</span>
-                        <span class="tag">OpenCV</span>
-                        <span class="tag">MIT</span>
-                    </div>
-                    <div class="read-actions">
-                        <a class="text-link" href="https://github.com/codesss009/kyl" target="_blank" rel="noopener noreferrer">GitHub &#8599;</a>
-                        <a class="text-link" href="https://github.com/codesss009/kyl/releases/tag/v1.0.0" target="_blank" rel="noopener noreferrer">Model Weights &#8599;</a>
+                    <div class="entry-footer">
+                        <div class="read-actions">
+                            <a class="text-link" href="https://github.com/codesss009/kyl" target="_blank" rel="noopener noreferrer">GitHub &#8599;</a>
+                            <a class="text-link" href="https://github.com/codesss009/kyl/releases/tag/v1.0.0" target="_blank" rel="noopener noreferrer">Model Weights &#8599;</a>
+                        </div>
+                        <div class="tag-list">
+                            <span class="tag">Python</span>
+                            <span class="tag">PyTorch</span>
+                            <span class="tag">ConvNeXt-Tiny</span>
+                            <span class="tag">OpenCV</span>
+                            <span class="tag">MIT</span>
+                        </div>
                     </div>
                 </article>
 
@@ -460,16 +461,18 @@ def build_open_source(out_dir: Path) -> None:
                         <li>Built to be safe on a real library—supports <code>--dry-run</code> previews, backs up existing tags before writing, only adds tracks to playlists (never deletes), and blocks destructive <code>osascript</code> calls with a safety hook.</li>
                         <li>Requires zero third-party Python packages, includes a lightweight local web review UI, and ships a reusable template plus CI tests for adding new agents.</li>
                     </ul>
-                    <div class="tag-list">
-                        <span class="tag">Python</span>
-                        <span class="tag">SQLite</span>
-                        <span class="tag">macOS</span>
-                        <span class="tag">AI Agents</span>
-                        <span class="tag">MIT</span>
-                    </div>
-                    <div class="read-actions">
-                        <a class="text-link" href="https://github.com/codesss009/agent-kit" target="_blank" rel="noopener noreferrer">GitHub &#8599;</a>
-                        <a class="text-link" href="https://github.com/codesss009/agent-kit/tree/main/agents/music-agent" target="_blank" rel="noopener noreferrer">music-agent &#8599;</a>
+                    <div class="entry-footer">
+                        <div class="read-actions">
+                            <a class="text-link" href="https://github.com/codesss009/agent-kit" target="_blank" rel="noopener noreferrer">GitHub &#8599;</a>
+                            <a class="text-link" href="https://github.com/codesss009/agent-kit/tree/main/agents/music-agent" target="_blank" rel="noopener noreferrer">music-agent &#8599;</a>
+                        </div>
+                        <div class="tag-list">
+                            <span class="tag">Python</span>
+                            <span class="tag">SQLite</span>
+                            <span class="tag">macOS</span>
+                            <span class="tag">AI Agents</span>
+                            <span class="tag">MIT</span>
+                        </div>
                     </div>
                 </article>
             </div>
@@ -581,11 +584,18 @@ def build_site(out_dir: Path, strict: bool, check: bool) -> None:
         print("Link verification passed (0 broken local links)")
 
 
+class NoCacheHandler(http.server.SimpleHTTPRequestHandler):
+    """Disable browser caching so local previews always show the latest build."""
+
+    def end_headers(self) -> None:
+        self.send_header("Cache-Control", "no-store")
+        super().end_headers()
+
+
 def serve_site(out_dir: Path, port: int) -> None:
     """Serve the built directory locally for preview."""
-    handler = functools.partial(http.server.SimpleHTTPRequestHandler, directory=str(out_dir))
-    socketserver.TCPServer.allow_reuse_address = True
-    with socketserver.TCPServer(("127.0.0.1", port), handler) as httpd:
+    handler = functools.partial(NoCacheHandler, directory=str(out_dir))
+    with http.server.ThreadingHTTPServer(("127.0.0.1", port), handler) as httpd:
         print(f"Serving {out_dir}/ at http://127.0.0.1:{port} (Ctrl+C to stop)")
         try:
             httpd.serve_forever()
