@@ -482,7 +482,7 @@ def build_open_source(out_dir: Path) -> None:
                 <div class="utilities-list">
                     <article class="utility-item">
                         <div class="utility-header">
-                            <h3><a href="https://github.com/codesss009/agent-kit/tree/main/utilities/token-bar" target="_blank" rel="noopener noreferrer">token-bar</a></h3>
+                            <h3><a href="https://agent-kit-web.netlify.app/#token-bar" target="_blank" rel="noopener noreferrer">token-bar</a></h3>
                             <span class="utility-stack">Objective-C · macOS 14+</span>
                         </div>
                         <p class="utility-summary">
