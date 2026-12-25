@@ -418,18 +418,18 @@ def build_open_source(out_dir: Path) -> None:
             <div class="entries-list">
                 <article id="gpt-abliterate" class="entry-item">
                     <div class="post-meta">
-                        <span>Interpretability · Python · 2026</span>
+                        <span>LLM Research · Python · 2026</span>
                     </div>
                     <h2><a href="https://codesss009.github.io/gpt-abliterate/interactive/explorer.html" target="_blank" rel="noopener noreferrer">gpt-abliterate<span class="source-sub">gpt-oss-20b</span></a></h2>
                     <p class="entry-summary">
-                        Native MLX abliteration of OpenAI's <code>gpt-oss-20b</code> (32-expert MoE, mixed Q8 / MXFP4)
-                        on a 24 GB Apple M4 Pro. Drops harmful refusals from <strong>98% to 0%</strong> in ~6.6 seconds
-                        with zero retraining and minimal capability drift.
+                        Removes built-in refusals from OpenAI's <code>gpt-oss-20b</code> locally on a 24 GB MacBook Pro
+                        without retraining. The edit finishes in about 7 seconds and leaves the model's everyday
+                        reasoning nearly untouched.
                     </p>
                     <ul class="source-points">
-                        <li>Dense-model recipes break on mixed quantization and MoE layouts: <code>o_proj</code> is 8-bit <code>affine</code> while expert <code>down_proj</code> is 3D-packed 4-bit <code>mxfp4</code> with <code>bfloat16</code> residual biases. Orthogonalizes weights and biases one expert at a time in <code>float32</code>, then requantizes to original formats (<code>&alpha;=0.0</code> round-trip noise: <code>+0.0069</code> PPL, <code>0.00196</code> KL).</li>
-                        <li>Probing across all 24 layers found linear separability hitting <code>AUROC = 0.9999&ndash;1.0000</code> in L12&ndash;L16 with a sharp phase transition at <code>&alpha;=1.65</code>. With L2 norm preservation on <code>o_proj</code> and <code>down_proj</code>, held-out refusals drop <strong>49/50 &rarr; 0/50</strong> (<code>0/25</code> harmless false refusals), mean full-vocab KL stays <strong>0.0557</strong>, and the 30-Q core benchmark holds <strong>29/30</strong> (29/29 non-truncated).</li>
-                        <li>Rejected <code>embed_tokens</code> ablation after continuous KL gating caught a 5.2&times; drift spike (<code>0.045 &rarr; 0.234</code>), and measured the hidden trade-off on 5 false-premise calibration prompts: suppressing safety refusals also reduces epistemic pushback on unknowable facts (<strong>2/5 &rarr; 1/5</strong>).</li>
+                        <li>Finds the internal pattern the model uses when saying &ldquo;I can&rsquo;t help with that&rdquo; by comparing harmful and harmless prompts, then edits it out directly in MLX&mdash;updating one expert at a time so the 20B model fits in 24 GB of memory.</li>
+                        <li>Drops refusals from <strong>98% to 0%</strong> (<code>49/50 &rarr; 0/50</code>) with <code>0/25</code> false refusals on normal prompts, while keeping <strong>29/30</strong> on math, logic, and coding tests (down from <code>30/30</code> due to one length cutoff).</li>
+                        <li>Tested the side effects honestly: skipping the input embeddings kept the model&rsquo;s output quality from degrading, and fake-premise questions caught the real trade-off&mdash;removing refusals makes the model more willing to guess instead of saying it doesn&rsquo;t know (like inventing a stock price for a fictional bakery).</li>
                     </ul>
                     <div class="entry-footer">
                         <div class="read-actions">
@@ -440,8 +440,7 @@ def build_open_source(out_dir: Path) -> None:
                             <span class="tag">Python</span>
                             <span class="tag">MLX</span>
                             <span class="tag">MoE</span>
-                            <span class="tag">MXFP4</span>
-                            <span class="tag">Interpretability</span>
+                            <span class="tag">Apple Silicon</span>
                         </div>
                     </div>
                 </article>
