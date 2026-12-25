@@ -450,7 +450,7 @@ def build_open_source(out_dir: Path) -> None:
                     <div class="post-meta">
                         <span>AI Agents · Python · 2026</span>
                     </div>
-                    <h2><a href="https://github.com/codesss009/agent-kit" target="_blank" rel="noopener noreferrer">agent-kit<span class="source-sub">music-agent</span></a></h2>
+                    <h2><a href="https://agent-kit-web.netlify.app/" target="_blank" rel="noopener noreferrer">agent-kit<span class="source-sub">music-agent</span></a></h2>
                     <p class="entry-summary">
                         A home for practical, local-first AI agents that automate everyday macOS workflows
                         without handing over full control. Its flagship agent, <code>music-agent</code>,
@@ -464,7 +464,6 @@ def build_open_source(out_dir: Path) -> None:
                     <div class="entry-footer">
                         <div class="read-actions">
                             <a class="text-link" href="https://github.com/codesss009/agent-kit" target="_blank" rel="noopener noreferrer">GitHub &#8599;</a>
-                            <a class="text-link" href="https://agent-kit-web.netlify.app/" target="_blank" rel="noopener noreferrer">Live Site &#8599;</a>
                             <a class="text-link" href="https://github.com/codesss009/agent-kit/tree/main/agents/music-agent" target="_blank" rel="noopener noreferrer">music-agent &#8599;</a>
                         </div>
                         <div class="tag-list">
