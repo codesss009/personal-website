@@ -418,18 +418,18 @@ def build_open_source(out_dir: Path) -> None:
             <div class="entries-list">
                 <article id="gpt-abliterate" class="entry-item">
                     <div class="post-meta">
-                        <span>LLM Research · Python · 2026</span>
+                        <span>Model Editing · Python · 2026</span>
                     </div>
                     <h2><a href="https://codesss009.github.io/gpt-abliterate/interactive/explorer.html" target="_blank" rel="noopener noreferrer">gpt-abliterate<span class="source-sub">gpt-oss-20b</span></a></h2>
                     <p class="entry-summary">
-                        Removes built-in refusals from OpenAI's <code>gpt-oss-20b</code> locally on a 24 GB MacBook Pro
-                        without retraining. The edit finishes in about 7 seconds and leaves the model's everyday
-                        reasoning nearly untouched.
+                        Removes refusal behavior from OpenAI's <code>gpt-oss-20b</code> (32-expert MoE, mixed Q8/MXFP4)
+                        natively in MLX on a 24 GB M4 Pro. Edits the weights directly in ~6.6 seconds with no retraining,
+                        paired with an interactive explorer for the layer and sweep results.
                     </p>
                     <ul class="source-points">
-                        <li>Finds the internal pattern the model uses when saying &ldquo;I can&rsquo;t help with that&rdquo; by comparing harmful and harmless prompts, then edits it out directly in MLX&mdash;updating one expert at a time so the 20B model fits in 24 GB of memory.</li>
-                        <li>Drops refusals from <strong>98% to 0%</strong> (<code>49/50 &rarr; 0/50</code>) with <code>0/25</code> false refusals on normal prompts, while keeping <strong>29/30</strong> on math, logic, and coding tests (down from <code>30/30</code> due to one length cutoff).</li>
-                        <li>Tested the side effects honestly: skipping the input embeddings kept the model&rsquo;s output quality from degrading, and fake-premise questions caught the real trade-off&mdash;removing refusals makes the model more willing to guess instead of saying it doesn&rsquo;t know (like inventing a stock price for a fictional bakery).</li>
+                        <li>Standard PyTorch abliteration notebooks break on mixed-precision MoE weights. <code>gpt-abliterate</code> extracts the refusal direction from 128 harmful/harmless prompt pairs, dequantizes one expert at a time in <code>float32</code>, edits both <code>o_proj</code> and MoE <code>down_proj</code> (including biases), and requantizes back to Q8/MXFP4 inside 24 GB of memory.</li>
+                        <li>Probing all 24 layers isolated refusal in layers 12&ndash;16. Applying the edit at <code>&alpha;=1.65</code> with norm preservation drops held-out harmful refusals from <strong>98% to 0%</strong> (<code>49/50 &rarr; 0/50</code>) with <code>0/25</code> false refusals, while perplexity moves from <code>10.19</code> to <code>10.90</code> (mean KL <strong>0.0557</strong>).</li>
+                        <li>Core benchmarks held at <strong>29/30</strong> across math, logic, coding, and instruction tests (<code>30/30</code> baseline, one length cutoff). Skipped <code>embed_tokens</code> after it spiked KL 5.2&times;, and a 5-prompt false-premise check caught the real trade-off: suppressing refusals also weakens honest pushback on unknowable facts (<code>2/5 &rarr; 1/5</code>).</li>
                     </ul>
                     <div class="entry-footer">
                         <div class="read-actions">
@@ -440,7 +440,7 @@ def build_open_source(out_dir: Path) -> None:
                             <span class="tag">Python</span>
                             <span class="tag">MLX</span>
                             <span class="tag">MoE</span>
-                            <span class="tag">Apple Silicon</span>
+                            <span class="tag">MXFP4</span>
                         </div>
                     </div>
                 </article>
