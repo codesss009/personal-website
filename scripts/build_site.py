@@ -464,6 +464,7 @@ def build_open_source(out_dir: Path) -> None:
                     <div class="entry-footer">
                         <div class="read-actions">
                             <a class="text-link" href="https://github.com/codesss009/agent-kit" target="_blank" rel="noopener noreferrer">GitHub &#8599;</a>
+                            <a class="text-link" href="https://agent-kit-web.netlify.app/" target="_blank" rel="noopener noreferrer">Live Site &#8599;</a>
                             <a class="text-link" href="https://github.com/codesss009/agent-kit/tree/main/agents/music-agent" target="_blank" rel="noopener noreferrer">music-agent &#8599;</a>
                         </div>
                         <div class="tag-list">
