@@ -45,7 +45,7 @@ The site blends **A24 editorial monograph restraint**, **Anthropic warmth & grid
   - **Mobile Pill Nav**: Keep `.pill-nav` width snug (`width: max-content`), taller (`46px` / `44px` buttons), static `19px` SVG icons for `Home` and `Work`, and full text for `Engineering Blogs` and `Open Source`—with **no hover swaps or expansion animations** on mobile.
   - **Mobile Work Header**: `.exp-org` (`Boston Scientific`) stacks cleanly over `.exp-role` (`A.I Platform Engineer` in `--accent`, no vertical divider), with `.rail-sub` inline (`May 2023 – Aug 2026 · Boston, MA`).
   - **Compact Mobile Footer**: Hide `.footer-tagline` and `.footer-heading`, and lay `.footer-links` out inline horizontally so the obsidian footer stays compact.
-- **Open Source Two-Tier Hierarchy**: Keep featured repos (`kyl`, `agent-kit (music-agent)`) at full editorial weight and native macOS utilities (`token-bar` → agent-kit site `#token-bar`, `clean-thy-mac` → GitHub) visibly quieter and compact. No cards, icons, or drop shadows.
+- **Open Source Two-Tier Hierarchy**: Keep featured repos (`gpt-abliterate`, `kyl`, `agent-kit (music-agent)`) at full editorial weight and native macOS utilities (`token-bar` → agent-kit site `#token-bar`, `clean-thy-mac` → GitHub) visibly quieter and compact. No cards, icons, or drop shadows.
 - **Shared Chrome**: Navigation (including `.nav-icon-pill` SVGs for `Home`/`Work`) and the 3-column obsidian footer live in three places—keep them synchronized when changing site-wide links:
   1. `index.html` (depth 0)
   2. `work/index.html` (depth 1)
