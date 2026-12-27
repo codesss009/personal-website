@@ -28,7 +28,7 @@ def main() -> None:
     blog_p = subparsers.add_parser("blog", help="Create a new Engineering Blog post")
     blog_p.add_argument("title", help="Post title")
     blog_p.add_argument("--tags", default="AWS, Platform", help="Comma-separated tags")
-    blog_p.add_argument("--description", default="Short summary shown on the Engineering Blogs index.", help="Post summary")
+    blog_p.add_argument("--description", default="Short summary shown on the Blogs index.", help="Post summary")
 
     args = parser.parse_args()
     slug = slugify(args.title)

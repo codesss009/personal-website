@@ -1,6 +1,6 @@
 ---
 title: Delivering AWS Macie Findings — A Secure and Scalable Way
-date: 2026-05-08
+date: 2025-05-31
 tags: [AWS, Macie, S3, Security, IAM]
 description: Granting team-specific read-only access to Amazon Macie findings by routing per-team discovery job exports directly to dedicated S3 buckets.
 ---
@@ -39,13 +39,56 @@ From an IAM policy perspective, there are effectively only two options out of th
 2. Macie writes findings to each team's dedicated S3 bucket
 3. Teams read their own results directly from S3
 
-```
-Admin Account (Macie Enabled)
-        │
-        ├── team-dev-macie-scan  ──▶  s3://team-dev-macie-reports
-        ├── team-qa-macie-scan   ──▶  s3://team-qa-macie-reports
-        └── team-x-macie-scan    ──▶  s3://team-x-macie-reports
-```
+<figure class="arch-diagram">
+  <div class="arch-diagram-scroll">
+    <svg class="arch-svg" viewBox="0 0 660 206" role="img" aria-label="Architecture diagram showing a central AWS Macie admin account running per-team discovery jobs that export findings to dedicated S3 report buckets.">
+      <rect class="diag-box-accent" x="12" y="68" width="154" height="70" rx="8"/>
+      <text class="diag-title" x="89" y="97" text-anchor="middle">Admin Account</text>
+      <text class="diag-accent-text" x="89" y="117" text-anchor="middle">Macie Enabled</text>
+
+      <path class="diag-line-accent" d="M 166 103 L 196 103"/>
+      <path class="diag-line-accent" d="M 196 36 L 196 170"/>
+      <path class="diag-line-accent" d="M 196 36 L 222 36"/>
+      <path class="diag-line-accent" d="M 196 103 L 222 103"/>
+      <path class="diag-line-accent" d="M 196 170 L 222 170"/>
+      <polygon class="diag-arrow-accent" points="227,36 219,32 219,40"/>
+      <polygon class="diag-arrow-accent" points="227,103 219,99 219,107"/>
+      <polygon class="diag-arrow-accent" points="227,170 219,166 219,174"/>
+
+      <rect class="diag-box" x="228" y="14" width="174" height="44" rx="6"/>
+      <text class="diag-label" x="315" y="34" text-anchor="middle">team-dev-macie-scan</text>
+      <text class="diag-sub" x="315" y="49" text-anchor="middle">discovery job</text>
+
+      <rect class="diag-box" x="228" y="81" width="174" height="44" rx="6"/>
+      <text class="diag-label" x="315" y="101" text-anchor="middle">team-qa-macie-scan</text>
+      <text class="diag-sub" x="315" y="116" text-anchor="middle">discovery job</text>
+
+      <rect class="diag-box" x="228" y="148" width="174" height="44" rx="6"/>
+      <text class="diag-label" x="315" y="168" text-anchor="middle">team-x-macie-scan</text>
+      <text class="diag-sub" x="315" y="183" text-anchor="middle">discovery job</text>
+
+      <path class="diag-line" d="M 402 36 L 430 36"/>
+      <path class="diag-line" d="M 402 103 L 430 103"/>
+      <path class="diag-line" d="M 402 170 L 430 170"/>
+      <polygon class="diag-arrow" points="435,36 427,32 427,40"/>
+      <polygon class="diag-arrow" points="435,103 427,99 427,107"/>
+      <polygon class="diag-arrow" points="435,170 427,166 427,174"/>
+
+      <rect class="diag-box-soft" x="436" y="14" width="212" height="44" rx="6"/>
+      <text class="diag-label" x="542" y="34" text-anchor="middle">s3://team-dev-macie-reports</text>
+      <text class="diag-sub" x="542" y="49" text-anchor="middle">read-only · team dev</text>
+
+      <rect class="diag-box-soft" x="436" y="81" width="212" height="44" rx="6"/>
+      <text class="diag-label" x="542" y="101" text-anchor="middle">s3://team-qa-macie-reports</text>
+      <text class="diag-sub" x="542" y="116" text-anchor="middle">read-only · team qa</text>
+
+      <rect class="diag-box-soft" x="436" y="148" width="212" height="44" rx="6"/>
+      <text class="diag-label" x="542" y="168" text-anchor="middle">s3://team-x-macie-reports</text>
+      <text class="diag-sub" x="542" y="183" text-anchor="middle">read-only · team x</text>
+    </svg>
+  </div>
+  <figcaption>Centralized Macie admin account routing per-team discovery exports directly to isolated S3 buckets.</figcaption>
+</figure>
 
 ---
 

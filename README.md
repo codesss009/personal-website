@@ -42,7 +42,7 @@ Create a file in `content/blogs/<slug>.md` (files starting with `_` like `_templ
 title: Your Post Title
 date: 2026-11-28
 tags: [AWS, IAM, Security]
-description: One-sentence summary shown on Engineering Blogs.
+description: One-sentence summary shown on Blogs.
 ---
 ```
 
@@ -54,12 +54,12 @@ description: One-sentence summary shown on Engineering Blogs.
 
 ```text
 personal-website/
-├── index.html                  # Home (Hero, Currently, Open Source, auto-synced Writing list)
+├── index.html                  # Home (Hero, Currently, Builds, auto-synced Writing list)
 ├── work/
 │   ├── index.html              # Experience, balanced skills, credentials
 │   └── experience.html         # Redirect to work/index.html
 ├── content/
-│   └── blogs/                  # Engineering Blogs Markdown sources (*.md)
+│   └── blogs/                  # Blogs Markdown sources (*.md)
 ├── assets/
 │   ├── css/style.css           # Design system (Warm Paper / Charcoal + Obsidian Footer)
 │   └── img/profile.jpg         # Retained in repo (not displayed on page)

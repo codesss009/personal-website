@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <style>
+    .fg { fill: #181817; }
+    .dot { fill: #B8502B; }
+    @media (prefers-color-scheme: dark) {
+      .fg { fill: #FAF9F5; }
+      .dot { fill: #DF7B57; }
+    }
+  </style>
+  <text x="33.5" y="51" text-anchor="middle" font-family="Georgia, 'Iowan Old Style', 'Times New Roman', serif" font-size="56" font-weight="600" letter-spacing="-2">
+    <tspan class="fg">S</tspan><tspan class="dot">.</tspan>
+  </text>
+</svg>

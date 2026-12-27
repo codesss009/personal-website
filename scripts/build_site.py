@@ -20,6 +20,7 @@ from __future__ import annotations
 
 import argparse
 import functools
+import hashlib
 import html
 import http.server
 import re
@@ -33,6 +34,10 @@ from pathlib import Path
 try:
     import markdown
     import yaml
+    from pygments import highlight
+    from pygments.formatters import HtmlFormatter
+    from pygments.lexers import TextLexer, get_lexer_by_name
+    from pygments.util import ClassNotFound
 except ImportError:
     print("Missing dependencies. Run: pip install -r requirements.txt", file=sys.stderr)
     sys.exit(1)
@@ -40,6 +45,40 @@ except ImportError:
 BLOGS_DIR = Path("content/blogs")
 STATIC_DIRS = [Path("assets"), Path("work")]
 STATIC_FILES = [Path("index.html"), Path("CNAME")]
+CSS_PATH = Path("assets/css/style.css")
+JS_PATH = Path("assets/js/site.js")
+
+PYGMENTS_FORMATTER = HtmlFormatter(nowrap=True, classprefix="tok-")
+
+CODE_BLOCK_RE = re.compile(
+    r'<pre><code(?: class="language-([\w+-]+)")?>(.*?)</code></pre>',
+    re.DOTALL,
+)
+
+LANG_DISPLAY_NAMES = {
+    "bash": "Bash",
+    "sh": "Shell",
+    "shell": "Shell",
+    "zsh": "Shell",
+    "json": "JSON",
+    "yaml": "YAML",
+    "yml": "YAML",
+    "python": "Python",
+    "py": "Python",
+    "js": "JavaScript",
+    "javascript": "JavaScript",
+    "ts": "TypeScript",
+    "typescript": "TypeScript",
+    "hcl": "HCL",
+    "terraform": "Terraform",
+    "sql": "SQL",
+    "dockerfile": "Dockerfile",
+    "html": "HTML",
+    "css": "CSS",
+    "xml": "XML",
+    "toml": "TOML",
+    "ini": "INI",
+}
 
 HOME_ICON_SVG = (
     '<svg class="nav-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" '
@@ -57,8 +96,8 @@ WORK_ICON_SVG = (
 
 NAV_ITEMS = [
     ("home", "Home", "index.html", HOME_ICON_SVG),
-    ("blog", "Engineering Blogs", "blog/index.html", ""),
-    ("open-source", "Open Source", "open-source/index.html", ""),
+    ("blog", "Blogs", "blog/index.html", ""),
+    ("open-source", "Builds", "open-source/index.html", ""),
     ("work", "Work", "work/index.html", WORK_ICON_SVG),
 ]
 
@@ -151,6 +190,56 @@ def format_date(dt: datetime) -> str:
     return f"{dt.strftime('%b')} {dt.day}, {dt.year}"
 
 
+def asset_version(path: Path) -> str:
+    """Return a short SHA-256 hash for cache-busting static assets."""
+    if not path.exists():
+        return "dev"
+    return hashlib.sha256(path.read_bytes()).hexdigest()[:10]
+
+
+def estimate_reading_time(body: str) -> int:
+    """Estimate article reading time in minutes (prose ~200 wpm, code ~100 wpm)."""
+    code_blocks = re.findall(r"```.*?```", body, flags=re.DOTALL)
+    code_words = sum(len(block.split()) for block in code_blocks)
+    prose_only = re.sub(r"```.*?```", " ", body, flags=re.DOTALL)
+    prose_only = re.sub(r"<svg.*?</svg>", " ", prose_only, flags=re.DOTALL)
+    prose_only = re.sub(r"<[^>]+>", " ", prose_only)
+    prose_words = len(prose_only.split())
+    minutes = (prose_words / 200.0) + (code_words / 100.0)
+    return max(1, round(minutes))
+
+
+def highlight_code_blocks(rendered_html: str) -> str:
+    """Highlight fenced code blocks at build time with Pygments and add frame headers."""
+
+    def replace_block(match: re.Match[str]) -> str:
+        lang = (match.group(1) or "").strip().lower()
+        raw_code = html.unescape(match.group(2))
+
+        if lang:
+            try:
+                lexer = get_lexer_by_name(lang, stripall=False)
+            except ClassNotFound:
+                lexer = TextLexer()
+            highlighted = highlight(raw_code, lexer, PYGMENTS_FORMATTER).rstrip("\n")
+            display_lang = LANG_DISPLAY_NAMES.get(lang, lang.upper())
+            safe_lang = html.escape(lang)
+            return (
+                f'<div class="code-block" data-lang="{safe_lang}">'
+                f'<div class="code-header"><span class="code-lang">{html.escape(display_lang)}</span></div>'
+                f'<pre class="codehilite"><code class="language-{safe_lang}">{highlighted}</code></pre>'
+                "</div>"
+            )
+
+        return (
+            '<div class="code-block code-block-plain">'
+            f"<pre><code>{html.escape(raw_code.rstrip(chr(10)))}</code></pre>"
+            "</div>"
+        )
+
+    return CODE_BLOCK_RE.sub(replace_block, rendered_html)
+
+
 def render_tags(tags: list[str] | str | None) -> str:
     """Render tag chips HTML."""
     if not tags:
@@ -168,20 +257,24 @@ def render_page(
     active_nav: str,
     depth: int,
     body_html: str,
+    css_v: str,
+    js_v: str,
 ) -> str:
     """Render a complete HTML page sharing the unified A24 shell."""
     prefix = "../" * depth
     nav_parts = []
     for key, label, href, icon_svg in NAV_ITEMS:
-        classes = ["active"] if key == active_nav else []
+        is_active = key == active_nav
+        classes = ["active"] if is_active else []
         if icon_svg:
             classes.append("nav-icon-pill")
             inner = f'{icon_svg}<span class="nav-label">{html.escape(label)}</span>'
         else:
             inner = html.escape(label)
         class_attr = f' class="{" ".join(classes)}"' if classes else ""
+        current_attr = ' aria-current="page"' if is_active else ""
         nav_parts.append(
-            f'            <li><a href="{prefix}{href}"{class_attr} aria-label="{html.escape(label)}">{inner}</a></li>'
+            f'            <li><a href="{prefix}{href}"{class_attr}{current_attr} aria-label="{html.escape(label)}">{inner}</a></li>'
         )
     nav_links = "\n".join(nav_parts)
 
@@ -192,7 +285,16 @@ def render_page(
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>{html.escape(title)}</title>
     <meta name="description" content="{html.escape(description)}">
-    <link rel="stylesheet" href="{prefix}assets/css/style.css?v=20261224c">
+    <meta name="theme-color" content="#FAF9F5" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#161615" media="(prefers-color-scheme: dark)">
+    <meta property="og:title" content="{html.escape(title)}">
+    <meta property="og:description" content="{html.escape(description)}">
+    <meta property="og:type" content="{'article' if active_nav == 'blog' and depth == 2 else 'website'}">
+    <meta name="twitter:card" content="summary">
+    <link rel="icon" href="{prefix}assets/img/favicon.svg" type="image/svg+xml">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="{prefix}assets/css/style.css?v={css_v}">
 </head>
 <body>
 
@@ -219,8 +321,8 @@ def render_page(
                     <span class="footer-heading">Navigate</span>
                     <ul class="footer-links">
                         <li><a href="{prefix}index.html">Home</a></li>
-                        <li><a href="{prefix}blog/index.html">Engineering Blogs</a></li>
-                        <li><a href="{prefix}open-source/index.html">Open Source</a></li>
+                        <li><a href="{prefix}blog/index.html">Blogs</a></li>
+                        <li><a href="{prefix}open-source/index.html">Builds</a></li>
                         <li><a href="{prefix}work/index.html">Work</a></li>
                     </ul>
                 </div>
@@ -240,6 +342,8 @@ def render_page(
         </div>
     </footer>
 
+    <script src="{prefix}assets/js/site.js?v={js_v}" defer></script>
+
 </body>
 </html>
 """
@@ -252,7 +356,42 @@ def collect_markdown_files(directory: Path) -> list[Path]:
     return sorted(p for p in directory.glob("*.md") if not p.name.startswith("_"))
 
 
-def build_blogs(out_dir: Path, md: markdown.Markdown, strict: bool) -> list[dict]:
+def render_post_pagination(posts: list[dict], index: int) -> str:
+    """Render prev/next post navigation links for an article."""
+    if len(posts) <= 1:
+        return ""
+    # posts is sorted newest-first: index-1 is newer (Next), index+1 is older (Previous)
+    newer = posts[index - 1] if index > 0 else None
+    older = posts[index + 1] if index < len(posts) - 1 else None
+    parts = []
+    if older:
+        parts.append(
+            f"""                <a class="post-page-link post-page-link-prev" href="{older['slug']}.html">
+                    <span class="post-page-dir">&larr; Previous</span>
+                    <span class="post-page-title">{html.escape(older['title'])}</span>
+                </a>"""
+        )
+    if newer:
+        parts.append(
+            f"""                <a class="post-page-link post-page-link-next" href="{newer['slug']}.html">
+                    <span class="post-page-dir">Next &rarr;</span>
+                    <span class="post-page-title">{html.escape(newer['title'])}</span>
+                </a>"""
+        )
+    return (
+        '            <nav class="post-pagination" aria-label="Post navigation">\n'
+        + "\n".join(parts)
+        + "\n            </nav>"
+    )
+
+
+def build_blogs(
+    out_dir: Path,
+    md: markdown.Markdown,
+    strict: bool,
+    css_v: str,
+    js_v: str,
+) -> list[dict]:
     """Compile content/blogs/*.md into blog/index.html and blog/posts/*.html."""
     blog_out = out_dir / "blog"
     posts_out = blog_out / "posts"
@@ -274,42 +413,10 @@ def build_blogs(out_dir: Path, md: markdown.Markdown, strict: bool) -> list[dict
         date_str = format_date(dt)
         description = str(fm.get("description") or infer_description(body)).strip()
         tags = fm.get("tags") or []
+        read_time = estimate_reading_time(body)
 
         md.reset()
-        rendered_body = md.convert(body)
-
-        article_html = f"""        <article class="post-content">
-            <div class="back-link">
-                <a href="../index.html">&larr; Back to Engineering Blogs</a>
-            </div>
-
-            <header class="post-header">
-                <div class="post-meta">
-                    <time datetime="{dt.strftime('%Y-%m-%d')}">{date_str}</time>
-                </div>
-                <h1 class="post-title">{html.escape(title)}</h1>
-                {render_tags(tags)}
-            </header>
-
-            <div class="prose">
-{rendered_body}
-            </div>
-
-            <div class="back-link post-footer-nav">
-                <a href="../index.html">&larr; Back to Engineering Blogs</a>
-            </div>
-        </article>"""
-
-        (posts_out / f"{slug}.html").write_text(
-            render_page(
-                title=f"{title} — Sarath Chennu",
-                description=description or title,
-                active_nav="blog",
-                depth=2,
-                body_html=article_html,
-            ),
-            encoding="utf-8",
-        )
+        rendered_body = highlight_code_blocks(md.convert(body))
 
         posts.append(
             {
@@ -319,16 +426,61 @@ def build_blogs(out_dir: Path, md: markdown.Markdown, strict: bool) -> list[dict
                 "date_str": date_str,
                 "description": description,
                 "tags": tags,
+                "read_time": read_time,
+                "rendered_body": rendered_body,
             }
         )
 
-    posts.sort(key=lambda p: p["date"], reverse=True)
+    posts.sort(key=lambda p: (p["date"], p["title"]), reverse=True)
+
+    for idx, post in enumerate(posts):
+        pagination_html = render_post_pagination(posts, idx)
+        article_html = f"""        <article class="post-content">
+            <div class="back-link">
+                <a href="../index.html">&larr; Back to Blogs</a>
+            </div>
+
+            <header class="post-header">
+                <div class="post-meta">
+                    <time datetime="{post['date'].strftime('%Y-%m-%d')}">{post['date_str']}</time>
+                    <span class="meta-sep" aria-hidden="true">&middot;</span>
+                    <span>{post['read_time']} min read</span>
+                </div>
+                <h1 class="post-title">{html.escape(post['title'])}</h1>
+                {render_tags(post['tags'])}
+            </header>
+
+            <div class="prose">
+{post['rendered_body']}
+            </div>
+
+{pagination_html}
+
+            <div class="back-link post-footer-nav">
+                <a href="../index.html">&larr; Back to Blogs</a>
+            </div>
+        </article>"""
+
+        (posts_out / f"{post['slug']}.html").write_text(
+            render_page(
+                title=f"{post['title']} — Sarath Chennu",
+                description=post["description"] or post["title"],
+                active_nav="blog",
+                depth=2,
+                body_html=article_html,
+                css_v=css_v,
+                js_v=js_v,
+            ),
+            encoding="utf-8",
+        )
 
     if posts:
         entries_html = "\n".join(
-            f"""            <article class="entry-item">
+            f"""            <article class="entry-item reveal">
                 <div class="post-meta">
                     <time datetime="{p['date'].strftime('%Y-%m-%d')}">{p['date_str']}</time>
+                    <span class="meta-sep" aria-hidden="true">&middot;</span>
+                    <span>{p['read_time']} min read</span>
                 </div>
                 <h2><a href="posts/{p['slug']}.html">{html.escape(p['title'])}</a></h2>
                 <p class="entry-summary">{html.escape(p['description'])}</p>
@@ -344,8 +496,8 @@ def build_blogs(out_dir: Path, md: markdown.Markdown, strict: bool) -> list[dict
 
     index_body = f"""        <div class="reading-stage">
             <header class="page-header">
-                <span class="section-title">Engineering Blogs</span>
-                <h1>Architecture &amp; Field Notes</h1>
+                <span class="section-title">Writing</span>
+                <h1>Blogs</h1>
                 <p class="page-lead">
                     Writing on multi-tenant AWS infrastructure, IAM security boundaries, Amazon Bedrock,
                     Kubernetes, and platform operations.
@@ -357,11 +509,13 @@ def build_blogs(out_dir: Path, md: markdown.Markdown, strict: bool) -> list[dict
 
     (blog_out / "index.html").write_text(
         render_page(
-            title="Engineering Blogs — Sarath Chennu",
+            title="Blogs — Sarath Chennu",
             description="Engineering writing on AWS, GenAI infrastructure, IAM security, and platform engineering.",
             active_nav="blog",
             depth=1,
             body_html=index_body,
+            css_v=css_v,
+            js_v=js_v,
         ),
         encoding="utf-8",
     )
@@ -400,7 +554,7 @@ def sync_homepage_writing(out_dir: Path, posts: list[dict]) -> None:
     home_file.write_text(pattern.sub(replacement, content, count=1), encoding="utf-8")
 
 
-def build_open_source(out_dir: Path) -> None:
+def build_open_source(out_dir: Path, css_v: str, js_v: str) -> None:
     """Generate open-source/index.html with featured repositories and compact utilities."""
     os_out = out_dir / "open-source"
     os_out.mkdir(parents=True, exist_ok=True)
@@ -408,15 +562,15 @@ def build_open_source(out_dir: Path) -> None:
     index_body = """        <div class="reading-stage">
             <header class="page-header">
                 <span class="section-title">Open Source</span>
-                <h1>Tools &amp; Models</h1>
+                <h1>Builds</h1>
                 <p class="page-lead">
-                    Tools, models, and native macOS apps I built to solve real annoyances—small,
-                    inspectable, and honest about how they work.
+                    Open-source ML experiments, local-first AI agents, and native macOS
+                    utilities—built from scratch and run on my own machine.
                 </p>
             </header>
 
             <div class="entries-list">
-                <article id="gpt-abliterate" class="entry-item">
+                <article id="gpt-abliterate" class="entry-item reveal">
                     <div class="post-meta">
                         <span>Model Editing · Python · 2026</span>
                     </div>
@@ -445,7 +599,7 @@ def build_open_source(out_dir: Path) -> None:
                     </div>
                 </article>
 
-                <article id="kyl" class="entry-item">
+                <article id="kyl" class="entry-item reveal">
                     <div class="post-meta">
                         <span>Computer Vision · Python · 2026</span>
                     </div>
@@ -475,7 +629,7 @@ def build_open_source(out_dir: Path) -> None:
                     </div>
                 </article>
 
-                <article id="agent-kit" class="entry-item">
+                <article id="agent-kit" class="entry-item reveal">
                     <div class="post-meta">
                         <span>AI Agents · Python · 2026</span>
                     </div>
@@ -506,7 +660,7 @@ def build_open_source(out_dir: Path) -> None:
                 </article>
             </div>
 
-            <section class="utilities-section" aria-label="Native macOS Utilities">
+            <section class="utilities-section reveal" aria-label="Native macOS Utilities">
                 <span class="section-title">Utilities · Native macOS</span>
                 <div class="utilities-list">
                     <article class="utility-item">
@@ -540,14 +694,28 @@ def build_open_source(out_dir: Path) -> None:
 
     (os_out / "index.html").write_text(
         render_page(
-            title="Open Source — Sarath Chennu",
+            title="Builds — Sarath Chennu",
             description="Open-source software, ML pipelines, local-first AI agents, and native macOS utilities by Sarath Chennu.",
             active_nav="open-source",
             depth=1,
             body_html=index_body,
+            css_v=css_v,
+            js_v=js_v,
         ),
         encoding="utf-8",
     )
+
+
+def apply_asset_versions(out_dir: Path, css_v: str, js_v: str) -> None:
+    """Rewrite asset ?v= query strings in copied static HTML files to content hashes."""
+    for rel_path in (Path("index.html"), Path("work/index.html")):
+        target = out_dir / rel_path
+        if not target.exists():
+            continue
+        text = target.read_text(encoding="utf-8")
+        text = re.sub(r'(assets/css/style\.css)(?:\?v=[^"\']+)?', rf"\1?v={css_v}", text)
+        text = re.sub(r'(assets/js/site\.js)(?:\?v=[^"\']+)?', rf"\1?v={js_v}", text)
+        target.write_text(text, encoding="utf-8")
 
 
 def copy_static_content(out_dir: Path) -> None:
@@ -596,10 +764,14 @@ def build_site(out_dir: Path, strict: bool, check: bool) -> None:
 
     copy_static_content(out_dir)
 
+    css_v = asset_version(CSS_PATH)
+    js_v = asset_version(JS_PATH)
+    apply_asset_versions(out_dir, css_v, js_v)
+
     md = markdown.Markdown(extensions=["fenced_code", "tables", "sane_lists"])
-    posts = build_blogs(out_dir, md, strict=strict)
+    posts = build_blogs(out_dir, md, strict=strict, css_v=css_v, js_v=js_v)
     sync_homepage_writing(out_dir, posts)
-    build_open_source(out_dir)
+    build_open_source(out_dir, css_v=css_v, js_v=js_v)
 
     print(f"Built {out_dir}/ ({len(posts)} blog post(s), open-source page)")
 

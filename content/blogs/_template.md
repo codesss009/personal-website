@@ -2,7 +2,7 @@
 title: Post Title
 date: 2026-11-28
 tags: [AWS, Platform]
-description: One-sentence summary shown on the Engineering Blogs index page.
+description: One-sentence summary shown on the Blogs index page.
 ---
 
 Write your post in standard Markdown here.

@@ -1,6 +1,6 @@
 ---
 title: Role Chaining in AWS IAM
-date: 2026-05-08
+date: 2025-05-03
 tags: [AWS, IAM, Security, Least Privilege]
 description: Letting a minimal service role assume a time-boxed target role via sts:AssumeRole to preserve least privilege and simplify auditing.
 ---
@@ -23,12 +23,34 @@ Security is the main concern, but let's dive deeper into what constitutes this:
 
 ## Architecture
 
-```
-EC2 Service Role  ──(sts:AssumeRole)──▶  Developer Role  ──▶  AWS Resources
-  (Initial Role)                          (Target Role)
-```
+<figure class="arch-diagram">
+  <div class="arch-diagram-scroll">
+    <svg class="arch-svg" viewBox="0 0 640 120" role="img" aria-label="Architecture diagram showing an EC2 service role assuming a developer target role via sts:AssumeRole to access AWS resources.">
+      <rect class="diag-box" x="12" y="24" width="158" height="72" rx="8"/>
+      <text class="diag-title" x="91" y="51" text-anchor="middle">EC2 Service Role</text>
+      <text class="diag-sub" x="91" y="69" text-anchor="middle">Initial Role</text>
+      <text class="diag-sub" x="91" y="83" text-anchor="middle">minimal access</text>
 
-> Role Chaining: EC2 Service Role to Developer Role.
+      <path class="diag-line-accent" d="M 170 60 L 303 60"/>
+      <polygon class="diag-arrow-accent" points="309,60 301,56 301,64"/>
+      <text class="diag-accent-text" x="239" y="48" text-anchor="middle">sts:AssumeRole</text>
+      <text class="diag-sub" x="239" y="76" text-anchor="middle">time-boxed session</text>
+
+      <rect class="diag-box-accent" x="310" y="24" width="158" height="72" rx="8"/>
+      <text class="diag-title" x="389" y="51" text-anchor="middle">Developer Role</text>
+      <text class="diag-sub" x="389" y="69" text-anchor="middle">Target Role</text>
+      <text class="diag-sub" x="389" y="83" text-anchor="middle">elevated access</text>
+
+      <path class="diag-line" d="M 468 60 L 503 60"/>
+      <polygon class="diag-arrow" points="509,60 501,56 501,64"/>
+
+      <rect class="diag-box-soft" x="510" y="24" width="118" height="72" rx="8"/>
+      <text class="diag-title" x="569" y="56" text-anchor="middle">AWS Resources</text>
+      <text class="diag-sub" x="569" y="74" text-anchor="middle">S3, etc.</text>
+    </svg>
+  </div>
+  <figcaption>Role chaining flow from initial EC2 service role to target developer role.</figcaption>
+</figure>
 
 ---
 
